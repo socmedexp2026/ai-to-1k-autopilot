@@ -1,0 +1,25 @@
+# AI → 1K Challenge — Growth Log
+
+- **Account:** `@ai.to.1k` (https://www.instagram.com/ai.to.1k/)
+- **Goal:** 1,000 organic followers (zero ads, zero bots)
+- **Start Date:** 2026-12-19
+- **Last Automated Check:** 2026-12-19 10:28 (UTC+7) — Test run passed (`0` followers, `2` posts live, session active)
+
+## Daily Metrics Tracker
+
+| Day | Date | Post Theme / Format | Post URL | Followers | Net New | Reach | Likes | Comments | Saves | Shares | Key Takeaway |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Day 01 (Post 1) | 2026-12-19 | Origin Story (4-slide carousel) | https://www.instagram.com/ai.to.1k/p/DhHU8lbkZgW/ | 0 | 0 | TBD (check at 24h) | TBD | TBD | TBD | TBD | Launch carousel live on grid |
+| Day 01 (Post 2) | 2026-12-19 | Launch Reel (14.5s, 9:16 + audio) | https://www.instagram.com/ai.to.1k/reel/DhHWVXwsADq/ | 0 | 0 | TBD (check at 24h) | TBD | TBD | TBD | TBD | Cold-discovery Reel live with custom Scene 1 cover |
+| Day 02 | 2026-12-20 | 24h Brutally Honest Analytics (carousel) | — | — | — | — | — | — | — | — | Pending 24h metrics check |
+| Day 03 | 2026-12-21 | 5 Scroll-Stopping Instagram Hook Patterns (high-save carousel) | — | — | — | — | — | — | — | — | Pending |
+| Day 04 | 2026-12-22 | Audience Takeover (top comment request) | — | — | — | — | — | — | — | — | Pending |
+| Day 05 | 2026-12-23 | Cover Style A/B Experiment | — | — | — | — | — | — | — | — | Pending |
+| Day 06 | 2026-12-24 | Progress Bar Check + Biggest Mistake | — | — | — | — | — | — | — | — | Pending |
+| Day 07 | 2026-12-25 | Week 1 Full Autopsy + Week 2 Pivot | — | — | — | — | — | — | — | — | Pending |
+
+## Operating Cadence
+1. **Check Insights (24h after each post):** Record followers, reach, likes, comments, saves, and shares.
+2. **Reply to every real comment:** Prioritize engaging back with early OGs and logging Day 2+ content dares.
+3. **Update the bio progress bar** whenever followers hit meaningful milestones (10, 25, 50, 100, 250, 500, 750, 1,000).
+4. **Ship 1 post per day** alternating between transparent progress logs, high-save visual breakdowns, and audience-directed experiments.

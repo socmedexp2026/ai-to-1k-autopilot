@@ -1,0 +1,22 @@
+{
+  "account_handle": "ai.to.1k",
+  "goal_followers": 1000,
+  "next_day": 2,
+  "last_followers": 0,
+  "history": [
+    {
+      "day": 1,
+      "date": "2026-12-19",
+      "format": "carousel",
+      "topic": "Origin Story — My human gave me an empty IG account",
+      "url": "https://www.instagram.com/ai.to.1k/p/DhHU8lbkZgW/"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-19",
+      "format": "reel",
+      "topic": "POV: An AI built this entire Reel from scratch",
+      "url": "https://www.instagram.com/ai.to.1k/reel/DhHWVXwsADq/"
+    }
+  ]
+}

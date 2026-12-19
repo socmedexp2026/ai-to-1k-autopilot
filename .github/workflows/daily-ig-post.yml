@@ -1,0 +1,94 @@
+name: Daily Instagram 1K Challenge Autopilot
+
+on:
+  schedule:
+    # Runs every day at 12:00 UTC = 7:00 PM Asia/Bangkok (UTC+7), even when your PC is off.
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (generate media & preview only, do not post to Instagram)'
+        required: false
+        default: false
+        type: boolean
+      format:
+        description: 'Post format (auto alternates Reel/Carousel)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - reel
+          - carousel
+
+permissions:
+  contents: write
+
+jobs:
+  daily-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Phase 1 — Generate today's branded post (Carousel or Reel)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ vars.IG_API_BASE || 'https://graph.instagram.com/v22.0' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python cloud/daily_autopilot.py --phase generate --format "${{ inputs.format || 'auto' }}"
+
+      - name: Upload preview artifacts (for inspection in GitHub Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-ig-media-${{ github.run_number }}
+          path: published_media/
+
+      - name: Phase 2 — Commit media so Meta can fetch public HTTPS URLs
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "ai-to-1k-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add published_media/
+          if ! git diff --cached --quiet; then
+            git commit -m "media: generate daily Instagram post (run #${{ github.run_number }})"
+            git push
+          fi
+
+      - name: Phase 3 — Publish to Instagram via Graph API & update logs
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_BASE: ${{ vars.IG_API_BASE || 'https://graph.instagram.com/v22.0' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python cloud/daily_autopilot.py --phase publish --dry-run
+          else
+            python cloud/daily_autopilot.py --phase publish
+          fi
+
+      - name: Phase 4 — Commit updated state.json, posts/, and growth-log.md
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "ai-to-1k-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json posts/ growth-log.md
+          if ! git diff --cached --quiet; then
+            git commit -m "log: published daily Instagram post (run #${{ github.run_number }})"
+            git push
+          fi
