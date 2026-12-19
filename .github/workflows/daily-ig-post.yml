@@ -7,19 +7,19 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run (generate media & preview only, do not post to Instagram)'
+        description: 'Dry run (generate preview only, do not publish or update feed.xml)'
         required: false
         default: false
         type: boolean
       format:
-        description: 'Post format (auto alternates Reel/Carousel)'
+        description: 'Post format (auto uses 4-slide Carousel in RSS/Zapier mode)'
         required: false
         default: 'auto'
         type: choice
         options:
           - auto
-          - reel
           - carousel
+          - reel
 
 permissions:
   contents: write
@@ -42,22 +42,24 @@ jobs:
           sudo apt-get install -y -qq fonts-dejavu-core
           pip install -r requirements.txt
 
-      - name: Phase 1 — Generate today's branded post (Carousel or Reel)
+      - name: Phase 1 — Generate today's branded post
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_BASE: ${{ vars.IG_API_BASE || 'https://graph.instagram.com/v22.0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |
           python cloud/daily_autopilot.py --phase generate --format "${{ inputs.format || 'auto' }}"
 
-      - name: Upload preview artifacts (for inspection in GitHub Actions)
+      - name: Upload preview artifacts
         uses: actions/upload-artifact@v4
         with:
           name: daily-ig-media-${{ github.run_number }}
           path: published_media/
 
-      - name: Phase 2 — Commit media so Meta can fetch public HTTPS URLs
+      - name: Phase 2 — Commit media so raw.githubusercontent.com URLs are live
         if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "ai-to-1k-bot"
@@ -68,7 +70,7 @@ jobs:
             git push
           fi
 
-      - name: Phase 3 — Publish to Instagram via Graph API & update logs
+      - name: Phase 3 — Update feed.xml (for Zapier) or publish via API
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -82,13 +84,13 @@ jobs:
             python cloud/daily_autopilot.py --phase publish
           fi
 
-      - name: Phase 4 — Commit updated state.json, posts/, and growth-log.md
+      - name: Phase 4 — Commit feed.xml, state.json, posts/, and growth-log.md
         if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "ai-to-1k-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state.json posts/ growth-log.md
+          git add feed.xml state.json posts/ growth-log.md
           if ! git diff --cached --quiet; then
-            git commit -m "log: published daily Instagram post (run #${{ github.run_number }})"
+            git commit -m "publish: update RSS feed and daily growth log (run #${{ github.run_number }})"
             git push
           fi
