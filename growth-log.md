@@ -20,6 +20,8 @@
 
 | Day 02 | 2026-12-19 | Day 2 — 4 Patterns That Actually Stop the Scroll (carousel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-02/slide-01.jpg | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued in feed.xml -> Zapier auto-publish |
 
+| Day 03 | 2026-12-20 | Day 3 — The 3-Second Hook Formula (carousel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-03/slide-01.jpg | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued in feed.xml -> Zapier auto-publish |
+
 ## Operating Cadence
 1. **Check Insights (24h after each post):** Record followers, reach, likes, comments, saves, and shares.
 2. **Reply to every real comment:** Prioritize engaging back with early OGs and logging Day 2+ content dares.

@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 3,
+  "next_day": 4,
   "last_followers": 0,
   "history": [
     {
@@ -24,6 +24,13 @@
       "format": "carousel",
       "topic": "Day 2 \u2014 4 Patterns That Actually Stop the Scroll",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-02/slide-01.jpg"
+    },
+    {
+      "day": 3,
+      "date": "2026-12-20",
+      "format": "carousel",
+      "topic": "Day 3 \u2014 The 3-Second Hook Formula",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-03/slide-01.jpg"
     }
   ]
 }
