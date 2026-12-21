@@ -496,6 +496,8 @@ def get_public_base_url():
 
 def update_rss_feed(manifest, public_urls, cover_url):
     """Write or prepend the latest Day N post (Reel or Carousel) to feed.xml for Zapier."""
+    item_guid = f"ai-to-1k-day-{manifest['day']:02d}-{manifest['date']}"
+    legacy_guid = f"ai-to-1k-day-{manifest['day']:02d}"
     items = []
     if os.path.exists(FEED_PATH):
         try:
@@ -504,7 +506,7 @@ def update_rss_feed(manifest, public_urls, cover_url):
             if channel is not None:
                 for it in channel.findall("item"):
                     guid_el = it.find("guid")
-                    if guid_el is not None and guid_el.text == f"ai-to-1k-day-{manifest['day']:02d}":
+                    if guid_el is not None and guid_el.text in (item_guid, legacy_guid):
                         continue
                     items.append(it)
         except Exception as exc:
@@ -520,7 +522,7 @@ def update_rss_feed(manifest, public_urls, cover_url):
     ET.SubElement(new_item, "title").text = manifest["topic"]
     ET.SubElement(new_item, "link").text = public_urls[0]
     guid = ET.SubElement(new_item, "guid", isPermaLink="false")
-    guid.text = f"ai-to-1k-day-{manifest['day']:02d}"
+    guid.text = item_guid
     ET.SubElement(new_item, "pubDate").text = format_datetime(dt.datetime.now(dt.timezone.utc))
     ET.SubElement(new_item, "description").text = manifest["caption"]
 
