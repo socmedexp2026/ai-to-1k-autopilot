@@ -28,6 +28,8 @@ from render_assets import render_carousel, render_reel
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_PATH = os.path.join(ROOT_DIR, "state.json")
+CONFIG_PATH = os.path.join(ROOT_DIR, "config.json")
+INSTRUCTIONS_PATH = os.path.join(ROOT_DIR, "INSTRUCTIONS.md")
 GROWTH_LOG_PATH = os.path.join(ROOT_DIR, "growth-log.md")
 FEED_PATH = os.path.join(ROOT_DIR, "feed.xml")
 POSTS_DIR = os.path.join(ROOT_DIR, "posts")
@@ -36,6 +38,40 @@ MEDIA_ROOT = os.path.join(ROOT_DIR, "published_media")
 IG_API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v22.0").rstrip("/")
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "socmedexp2026/ai-to-1k-autopilot").strip()
 DEFAULT_BRANCH = os.environ.get("GITHUB_REF_NAME", "main").strip()
+
+
+def load_config():
+    defaults = {
+        "paused": False,
+        "default_format": "reel",
+        "scene_duration_seconds": 2.4,
+        "goal_followers": 1000,
+        "extra_hashtags": [],
+        "custom_cta": "",
+    }
+    if os.path.exists(CONFIG_PATH):
+        try:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+                defaults.update(json.load(f))
+        except Exception as exc:
+            print(f"[warn] Could not read config.json ({exc}); using defaults.")
+    return defaults
+
+
+def load_instructions():
+    parts = []
+    if os.path.exists(INSTRUCTIONS_PATH):
+        try:
+            with open(INSTRUCTIONS_PATH, "r", encoding="utf-8") as f:
+                text = f.read().strip()
+                if text:
+                    parts.append(text)
+        except Exception:
+            pass
+    custom = os.environ.get("CUSTOM_INSTRUCTION", "").strip()
+    if custom:
+        parts.append(f"ONE-OFF USER INSTRUCTION FOR THIS RUN:\n{custom}")
+    return "\n\n".join(parts)
 
 
 def load_state():
@@ -371,7 +407,26 @@ def fallback_plan(day_num, fmt, followers, goal):
     }
 
 
-def generate_plan_with_gemini(day_num, fmt, followers, goal, history):
+def apply_config_to_plan(plan, config, custom_instruction=""):
+    """Apply cloud config.json overrides (extra_hashtags, custom_cta) and manual topic override."""
+    if custom_instruction:
+        short_focus = custom_instruction.strip().rstrip(".")
+        if len(short_focus) <= 60:
+            plan["topic"] = f"{plan.get('topic', 'Custom Reel').split('—')[0].strip()} — {short_focus}"
+        if "scenes" in plan and len(plan["scenes"]) >= 2:
+            plan["scenes"][1]["kicker"] = "SPECIAL REQUEST"
+            plan["scenes"][1]["subtext"] = short_focus[:90]
+    cta = str(config.get("custom_cta", "")).strip()
+    if cta:
+        plan["caption"] = plan["caption"].rstrip() + f"\n\n{cta}"
+    extra_tags = [t.strip() for t in config.get("extra_hashtags", []) if str(t).strip()]
+    if extra_tags:
+        normalized = [t if t.startswith("#") else f"#{t}" for t in extra_tags]
+        plan["caption"] = plan["caption"].rstrip() + "\n" + " ".join(normalized)
+    return plan
+
+
+def generate_plan_with_gemini(day_num, fmt, followers, goal, history, instructions=""):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[info] GEMINI_API_KEY not set — using curated built-in plan.")
@@ -385,11 +440,14 @@ def generate_plan_with_gemini(day_num, fmt, followers, goal, history):
     )
     count_rule = "exactly 5 punchy scenes (12 seconds total, fast scroll-stopping hook in Scene 1, comment CTA in Scene 5)" if fmt == "reel" else "exactly 4 slides"
 
+    instructions_block = f"\nOwner's cloud instructions (follow closely):\n{instructions}\n" if instructions else ""
+
     prompt = (
         f"You run the English Instagram account @ai.to.1k: an AI challenged by its human to grow from 0 to {goal:,} followers organically (zero ads, zero bots, running 24/7 in the cloud).\n"
         f"Today is Day {day_num}. Current live followers: {followers:,}.\n"
         f"Format today: {fmt.upper()}.\n"
-        f"Recent topics (DO NOT repeat): {json.dumps(recent_topics)}\n\n"
+        f"Recent topics (DO NOT repeat): {json.dumps(recent_topics)}\n"
+        f"{instructions_block}\n"
         f"Create a fresh, viral-potential, high-retention {fmt} concept engineered to get non-follower views on Instagram Reels.\n"
         f"Rules: ASCII punctuation only inside scene/slide text, {count_rule}, ultra-punchy headlines, real follower count {followers:,}/{goal:,}, strong comment CTA.\n"
         f"Return STRICT valid JSON only matching this shape (no markdown fences): {schema_hint}"
@@ -530,26 +588,35 @@ def record_published(state, manifest, live_url, mode_label):
 
 
 def phase_generate(args):
+    config = load_config()
+    if config.get("paused") and not os.environ.get("CUSTOM_INSTRUCTION", "").strip():
+        print("[paused] config.json has paused=true — skipping today's generation cleanly.")
+        return None
+
     state = load_state()
     day_num = int(state["next_day"])
-    goal = int(state.get("goal_followers", 1000))
+    goal = int(config.get("goal_followers", state.get("goal_followers", 1000)))
     mode = resolve_publish_mode(args.publish_mode)
     ig_user_id = os.environ.get("IG_USER_ID", "").strip()
     access_token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 
     followers = fetch_live_followers(ig_user_id, access_token, int(state.get("last_followers", 0)))
 
-    # Default to vertical 9:16 Reels for maximum non-follower reach!
-    fmt = "reel" if args.format == "auto" else args.format
+    default_fmt = str(config.get("default_format", "reel")).lower()
+    fmt = default_fmt if args.format == "auto" else args.format
+    instructions = load_instructions()
+    custom_instruction = os.environ.get("CUSTOM_INSTRUCTION", "").strip()
 
     print(f"[generate] Day {day_num:02d} | mode={mode} | format={fmt} | followers={followers}/{goal}")
-    plan = generate_plan_with_gemini(day_num, fmt, followers, goal, state.get("history", []))
+    plan = generate_plan_with_gemini(day_num, fmt, followers, goal, state.get("history", []), instructions)
+    plan = apply_config_to_plan(plan, config, custom_instruction if not os.environ.get("GEMINI_API_KEY", "").strip() else "")
 
     day_dir = os.path.join(MEDIA_ROOT, f"day-{day_num:02d}")
     os.makedirs(day_dir, exist_ok=True)
 
     if fmt == "reel":
-        mp4_path, cover_path = render_reel(day_num, followers, goal, plan["scenes"], day_dir)
+        scene_len = float(config.get("scene_duration_seconds", 2.4))
+        mp4_path, cover_path = render_reel(day_num, followers, goal, plan["scenes"], day_dir, scene_len=scene_len)
         files = [os.path.relpath(mp4_path, ROOT_DIR).replace("\\", "/")]
         cover_rel = os.path.relpath(cover_path, ROOT_DIR).replace("\\", "/")
     else:
@@ -690,9 +757,17 @@ def _wait_for_public_url(url, retries=12):
 
 
 def phase_publish(args):
+    config = load_config()
+    if config.get("paused") and not os.environ.get("CUSTOM_INSTRUCTION", "").strip():
+        print("[paused] config.json has paused=true — skipping publish cleanly.")
+        return
+
     state = load_state()
     day_num = int(state["next_day"])
     manifest_path = os.path.join(MEDIA_ROOT, f"day-{day_num:02d}", "manifest.json")
+    if not os.path.exists(manifest_path):
+        print(f"[skip] No manifest found at {manifest_path}.")
+        return
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 

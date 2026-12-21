@@ -263,12 +263,12 @@ def _generate_audio(wav_path, duration, hit_times):
         wf.writeframes(bytes(samples))
 
 
-def render_reel(day_num, followers, goal, scenes, out_dir):
-    """Render a snappy 12.0s vertical 1080x1920 (9:16) H.264/AAC Reel MP4 + cover JPEG."""
+def render_reel(day_num, followers, goal, scenes, out_dir, scene_len=2.4):
+    """Render a snappy vertical 1080x1920 (9:16) H.264/AAC Reel MP4 + cover JPEG."""
     os.makedirs(out_dir, exist_ok=True)
     w, h = 1080, 1920
     fps = 30
-    scene_len = 2.4
+    scene_len = max(1.5, min(5.0, float(scene_len)))
     scenes = scenes[:5]
     duration = len(scenes) * scene_len
     total_frames = int(fps * duration)
