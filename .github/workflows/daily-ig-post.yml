@@ -12,14 +12,14 @@ on:
         default: false
         type: boolean
       format:
-        description: 'Post format (auto uses 4-slide Carousel in RSS/Zapier mode)'
+        description: 'Post format (auto generates a 9:16 vertical Reel with audio)'
         required: false
         default: 'auto'
         type: choice
         options:
           - auto
-          - carousel
           - reel
+          - carousel
 
 permissions:
   contents: write

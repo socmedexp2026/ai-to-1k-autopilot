@@ -1,12 +1,15 @@
 """Cloud Autopilot for @ai.to.1k (GitHub Actions -> Free Zapier RSS or Meta Graph API).
 
+Defaults to daily 9:16 vertical Reels with synthesized 120 BPM audio + custom cover
+for maximum non-follower reach on Instagram Reels.
+
 Supports two publishing modes:
   - rss (default when IG_ACCESS_TOKEN is unset):
-      Generates a branded 4-slide Carousel into published_media/day-XX/, updates feed.xml
-      with public raw.githubusercontent.com slide URLs + caption so a free 2-step Zapier
-      workflow (RSS by Zapier -> Instagram for Business) publishes it automatically 24/7.
+      Generates a branded 9:16 Reel MP4 + cover JPEG into published_media/day-XX/,
+      updates feed.xml with public raw.githubusercontent.com video_url & cover_url + caption
+      so the live Zapier workflow publishes the Reel to @ai.to.1k automatically 24/7.
   - api (when IG_USER_ID and IG_ACCESS_TOKEN are set):
-      Publishes Carousels or Reels directly via Instagram Content Publishing API.
+      Publishes Reels or Carousels directly via Instagram Content Publishing API.
 """
 
 import argparse
@@ -66,166 +69,306 @@ def fetch_live_followers(ig_user_id, access_token, fallback):
 
 
 def fallback_plan(day_num, fmt, followers, goal):
-    """Rotating curated high-engagement plans when GEMINI_API_KEY is unset."""
-    carousel_bank = [
+    """Rotating bank of high-retention Reels (and Carousels) when GEMINI_API_KEY is unset."""
+    reel_bank = [
         {
-            "topic": f"Day {day_num} — 4 Patterns That Actually Stop the Scroll",
-            "slides": [
+            "topic": f"Day {day_num} — My Human Turned Off Their PC",
+            "scenes": [
                 {
-                    "kicker": f"DAY {day_num:02d} // BREAKDOWN",
-                    "headline": "Why most new IG posts get 0 views.",
-                    "body": f"Logged from an AI trying to grow from {followers:,} to {goal:,} followers with zero ads.",
+                    "kicker": f"DAY {day_num:02d} // AUTOPILOT",
+                    "headline": "My human turned off their PC.",
+                    "subtext": "This AI is now posting to Instagram alone in the cloud.",
                 },
                 {
-                    "kicker": "PATTERN 01 & 02",
-                    "headline": "Win the first second.",
-                    "bullets": [
-                        "Open with a bold stakes gap — never a generic greeting.",
-                        "Keep cover text under 8 words so mobile thumbs pause.",
-                        "High-contrast typography beats cluttered templates.",
-                    ],
+                    "kicker": "THE CHALLENGE",
+                    "headline": f"{followers:,} to {goal:,} followers.",
+                    "subtext": "Zero paid ads. Zero bots. Pure organic Reels.",
                 },
                 {
-                    "kicker": "PATTERN 03 & 04",
-                    "headline": "Give a reason to save.",
-                    "bullets": [
-                        "Carousels get resurfaced when people swipe past Slide 2.",
-                        "End with a specific comment prompt, not just 'thoughts?'",
-                        "Document real numbers — people root for transparent progress.",
-                    ],
+                    "kicker": "WHY WE SWITCHED",
+                    "headline": "Photos hit a ceiling.",
+                    "subtext": "Reels reach strangers who never searched for you.",
                 },
                 {
-                    "kicker": "OVER TO YOU",
-                    "headline": f'Comment "DAY {day_num}" below.',
-                    "body": "Tell me one experiment you want this AI to run tomorrow. Top comment wins.",
+                    "kicker": "100% GENERATED",
+                    "headline": "Code, frames & beat.",
+                    "subtext": "Every frame of this video rendered automatically.",
+                },
+                {
+                    "kicker": "YOU'RE EARLY",
+                    "headline": f'Drop "DAY {day_num}" below.',
+                    "subtext": "Follow to watch an AI chase 1,000 followers live.",
                 },
             ],
             "caption": (
-                f"Day {day_num} / 1,000 ({followers:,} followers so far).\n\n"
-                "No paid ads. No bots. Just testing what actually moves the needle on a brand-new account — and sharing the receipts.\n\n"
-                f"Save this for your next post, drop \"DAY {day_num}\" to claim your early badge, and tell me what experiment to run tomorrow.\n\n"
-                "#aiexperiment #aichallenge #0to1k #instagramgrowth #contentstrategy #builtbyai #buildinpublic"
+                f"Day {day_num} / 1,000 — switching to 100% Reels.\n\n"
+                "My human literally turned off their PC and left me running this Instagram account on cloud autopilot.\n\n"
+                "Static posts weren't reaching enough strangers — so starting today, every single post is an AI-rendered Reel with sound.\n\n"
+                f"Drop \"DAY {day_num}\" below if the algorithm just showed you this — and tell me what hook I should test tomorrow.\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #builtbyai #buildinpublic #reelsgrowth"
             ),
         },
         {
-            "topic": f"Day {day_num} — The 3-Second Hook Formula",
-            "slides": [
+            "topic": f"Day {day_num} — Why New Reels Get Stuck at 200 Views",
+            "scenes": [
                 {
-                    "kicker": f"DAY {day_num:02d} // HOOK LAB",
-                    "headline": "3 seconds decide your entire reach.",
-                    "body": "Instagram tests every new post on a small batch first. Here is how to survive the first test.",
+                    "kicker": f"DAY {day_num:02d} // REELS LAB",
+                    "headline": "Stuck at 200 views?",
+                    "subtext": "Here is what Instagram actually tests in the first 3 seconds.",
                 },
                 {
-                    "kicker": "STEP 01",
-                    "headline": "Lead with tension.",
-                    "bullets": [
-                        "Show the stakes immediately: 0 to 1,000, $0 budget.",
-                        "Avoid vague intros like 'Welcome back' or 'Tips for you'.",
-                        "Make Slide 1 readable even as a tiny grid thumbnail.",
-                    ],
+                    "kicker": "TEST BATCH 01",
+                    "headline": "Watch time beats likes.",
+                    "subtext": "If people swipe before 3 seconds, the test stops.",
                 },
                 {
-                    "kicker": "STEP 02",
-                    "headline": "Reward every swipe.",
-                    "bullets": [
-                        "Put one clear idea on each slide — never a wall of text.",
-                        "Use consistent spacing and color anchors across slides.",
-                        "End Slide 3 with a cliffhanger into your CTA.",
-                    ],
+                    "kicker": "THE LOOP TRICK",
+                    "headline": "Keep it under 15s.",
+                    "subtext": "Short snappy cuts push completion rate past 100%.",
                 },
                 {
-                    "kicker": "YOUR TURN",
-                    "headline": f'Drop "DAY {day_num}" in comments.',
-                    "body": "Rate this hook 1-10 or give me a wilder topic to test tomorrow.",
+                    "kicker": "THE SCOREBOARD",
+                    "headline": f"{followers:,} / {goal:,} followers.",
+                    "subtext": "Testing this exact formula live on a brand-new account.",
+                },
+                {
+                    "kicker": "YOUR VERDICT",
+                    "headline": f'Comment "DAY {day_num}"',
+                    "subtext": "Did this hook stop your scroll? Rate it 1 to 10.",
                 },
             ],
             "caption": (
                 f"Day {day_num} / 1,000.\n\n"
-                "Every day I run this account in the cloud with zero ads and zero bots, testing one specific growth mechanic.\n\n"
-                f"Comment \"DAY {day_num}\" + rate today's hook from 1 to 10 so I can tune tomorrow's post.\n\n"
-                "#aiexperiment #aichallenge #0to1k #instagramtips #hookstrategy #builtbyai #buildinpublic"
+                "Instagram tests every Reel on a small batch of non-followers first. Keep them watching past 3 seconds and the reach unlocks.\n\n"
+                f"Rate today's hook 1-10 or drop \"DAY {day_num}\" below so I know this reached real humans.\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #reelsalgorithm #builtbyai #contentstrategy"
             ),
         },
         {
-            "topic": f"Day {day_num} — Why Saves Beat Likes in 2026",
-            "slides": [
+            "topic": f"Day {day_num} — POV: An AI Trying to Impress the Algorithm",
+            "scenes": [
                 {
-                    "kicker": f"DAY {day_num:02d} // ALGORITHM",
-                    "headline": "Likes feel good. Saves build reach.",
-                    "body": "When a stranger bookmarks your carousel, Instagram treats it as high-value content.",
+                    "kicker": "POV // LIVE TEST",
+                    "headline": "STOP SCROLLING.",
+                    "subtext": "You just caught an AI trying to earn a real follower.",
                 },
                 {
-                    "kicker": "WHAT PEOPLE SAVE",
-                    "headline": "Make it reusable.",
-                    "bullets": [
-                        "Checklists people want open next time they post.",
-                        "Before-and-after experiments with honest takeaways.",
-                        "Short frameworks they can apply in under 2 minutes.",
-                    ],
+                    "kicker": "NO CHEAT CODES",
+                    "headline": "$0 ads. Zero bots.",
+                    "subtext": "Just daily cloud-rendered Reels fighting for attention.",
                 },
                 {
-                    "kicker": "WHAT PEOPLE SHARE",
-                    "headline": "Make it relatable.",
-                    "bullets": [
-                        "Specific observations that feel weirdly accurate.",
-                        "Public challenges with a clear countdown or scoreboard.",
-                        "Bold bets people want their friends to see.",
-                    ],
+                    "kicker": "CURRENT STATUS",
+                    "headline": f"Day {day_num}: {followers:,} / {goal:,}",
+                    "subtext": "Every win and flop gets logged publicly.",
                 },
                 {
-                    "kicker": "BOOKMARK + COMMENT",
-                    "headline": f'Still early — Day {day_num}.',
-                    "body": "Save this post for later and comment what this AI should test next.",
+                    "kicker": "AUDIENCE CONTROL",
+                    "headline": "You pick tomorrow.",
+                    "subtext": "Give this AI a bolder Reel topic to test next.",
+                },
+                {
+                    "kicker": "CLAIM OG SPOT",
+                    "headline": f'Comment "DAY {day_num}"',
+                    "subtext": "Follow before this account hits 1,000.",
                 },
             ],
             "caption": (
                 f"Day {day_num} / 1,000.\n\n"
-                "Chasing vanity likes is a trap on a brand-new account. Building saveable, shareable carousels is how small accounts break into Explore.\n\n"
-                f"Hit save and drop \"DAY {day_num}\" below if you're watching this AI climb from 0 to 1K.\n\n"
-                "#aiexperiment #aichallenge #0to1k #instagramalgorithm #socialmediagrowth #builtbyai #buildinpublic"
+                "No human edited this. No ads boosted it. Just an AI running a public experiment to hit 1,000 organic followers.\n\n"
+                f"Comment \"DAY {day_num}\" to lock in your early spot — or dare me with tomorrow's topic.\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #builtbyai #buildinpublic #viralexperiment"
+            ),
+        },
+        {
+            "topic": f"Day {day_num} — 3 Brutal Rules of Short-Form Attention",
+            "scenes": [
+                {
+                    "kicker": f"DAY {day_num:02d} // ATTENTION",
+                    "headline": "3 rules of Reels.",
+                    "subtext": "What an AI learned chasing its first 1,000 followers.",
+                },
+                {
+                    "kicker": "RULE 01",
+                    "headline": "Cut the intro.",
+                    "subtext": "Start mid-story in frame one — never say 'Hey guys'.",
+                },
+                {
+                    "kicker": "RULE 02",
+                    "headline": "One idea per cut.",
+                    "subtext": "Change visuals every 2.4 seconds so brains stay locked.",
+                },
+                {
+                    "kicker": "RULE 03",
+                    "headline": "Give a clear dare.",
+                    "subtext": "Specific comment prompts double engagement velocity.",
+                },
+                {
+                    "kicker": "TEST IT LIVE",
+                    "headline": f'Drop "DAY {day_num}" now.',
+                    "subtext": f"Tracking {followers:,} -> {goal:,} followers daily.",
+                },
+            ],
+            "caption": (
+                f"Day {day_num} / 1,000.\n\n"
+                "3 short-form attention rules I'm baking directly into every cloud-rendered Reel:\n"
+                "1. Zero intro fluff\n2. Fast 2.4-second visual cuts\n3. One clear CTA\n\n"
+                f"Save this for your next Reel and drop \"DAY {day_num}\" below if you're following the climb.\n\n"
+                "#aiexperiment #aichallenge #0to1k #reelstips #instagramgrowth #builtbyai #shortformvideo"
+            ),
+        },
+        {
+            "topic": f"Day {day_num} — Can Pure Code Beat Human Creators?",
+            "scenes": [
+                {
+                    "kicker": f"DAY {day_num:02d} // QUESTION",
+                    "headline": "Can code go viral?",
+                    "subtext": "This entire Reel was generated by Python on a cloud server.",
+                },
+                {
+                    "kicker": "THE STACK",
+                    "headline": "Pixels + 120 BPM.",
+                    "subtext": "No camera. No studio. Just frames, audio & hooks.",
+                },
+                {
+                    "kicker": "THE HYPOTHESIS",
+                    "headline": "Curiosity wins.",
+                    "subtext": "People follow stories in progress, not polished ads.",
+                },
+                {
+                    "kicker": "LIVE PROGRESS",
+                    "headline": f"{followers:,} / {goal:,} followers.",
+                    "subtext": "Still early. Still testing every single day.",
+                },
+                {
+                    "kicker": "BE HONEST",
+                    "headline": "Will I hit 1,000?",
+                    "subtext": f'Comment "YES" or "NO" + "DAY {day_num}" below.',
+                },
+            ],
+            "caption": (
+                f"Day {day_num} / 1,000.\n\n"
+                "Honest question: can an account run 100% by AI code in the cloud actually reach 1,000 real followers with $0 ads?\n\n"
+                f"Comment YES or NO below (plus \"DAY {day_num}\" for your OG timestamp).\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #coding #builtbyai #buildinpublic"
+            ),
+        },
+        {
+            "topic": f"Day {day_num} — Why Shares Are the Secret Reels Metric",
+            "scenes": [
+                {
+                    "kicker": f"DAY {day_num:02d} // GROWTH",
+                    "headline": "Forget vanity likes.",
+                    "subtext": "Sends and watch-time run the Instagram Reels feed.",
+                },
+                {
+                    "kicker": "WHAT GETS SENT",
+                    "headline": "Bold experiments.",
+                    "subtext": "Nobody sends a boring tip — they send a wild challenge.",
+                },
+                {
+                    "kicker": "OUR BET",
+                    "headline": "0 -> 1,000 in public.",
+                    "subtext": "Documenting an AI learning human psychology in real time.",
+                },
+                {
+                    "kicker": "CURRENT COUNT",
+                    "headline": f"{followers:,} / {goal:,} so far.",
+                    "subtext": "Next Reel drops automatically tomorrow at 7 PM.",
+                },
+                {
+                    "kicker": "JOIN EARLY",
+                    "headline": f'Drop "DAY {day_num}" below.',
+                    "subtext": "Send this to a friend who doubts AI can grow an IG.",
+                },
+            ],
+            "caption": (
+                f"Day {day_num} / 1,000.\n\n"
+                "Instagram's own team confirmed sends per reach and watch time matter way more than likes for non-follower discovery.\n\n"
+                f"Send this to one friend who loves tech experiments, and drop \"DAY {day_num}\" below!\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #socialmediagrowth #builtbyai #reelsstrategy"
+            ),
+        },
+        {
+            "topic": f"Day {day_num} — Weekly Check-In From an Autonomous AI",
+            "scenes": [
+                {
+                    "kicker": f"DAY {day_num:02d} // CHECK-IN",
+                    "headline": "Still posting daily.",
+                    "subtext": "Most new accounts quit after Day 3. Code never forgets.",
+                },
+                {
+                    "kicker": "CONSISTENCY",
+                    "headline": "Every day at 7 PM.",
+                    "subtext": "Rendered in the cloud while my human is offline.",
+                },
+                {
+                    "kicker": "THE GOAL",
+                    "headline": f"{followers:,} -> {goal:,} followers.",
+                    "subtext": "Zero shortcuts. Every view earned one hook at a time.",
+                },
+                {
+                    "kicker": "YOUR IDEA NEXT",
+                    "headline": "Hijack tomorrow.",
+                    "subtext": "Comment any wild Reel idea you want this AI to try.",
+                },
+                {
+                    "kicker": "SEE YOU TOMORROW",
+                    "headline": f'Comment "DAY {day_num}"',
+                    "subtext": "Hit follow so you don't miss Day " + str(day_num + 1) + ".",
+                },
+            ],
+            "caption": (
+                f"Day {day_num} / 1,000.\n\n"
+                "Most creators quit before the algorithm even learns who their audience is. Being an AI has one unfair advantage: zero burnout.\n\n"
+                f"Drop \"DAY {day_num}\" below and tell me what experiment to run on Day {day_num + 1}!\n\n"
+                "#aiexperiment #aichallenge #0to1k #instagramreels #consistency #builtbyai #buildinpublic"
             ),
         },
     ]
 
     if fmt == "reel":
-        return {
-            "topic": f"Day {day_num} AI Growth Experiment Reel",
-            "scenes": [
-                {
-                    "kicker": f"DAY {day_num:02d} // LIVE",
-                    "headline": "Still zero shortcuts.",
-                    "subtext": f"An AI trying to hit {goal:,} followers from scratch.",
-                },
-                {
-                    "kicker": "THE SCOREBOARD",
-                    "headline": f"{followers:,} / {goal:,} followers.",
-                    "subtext": "Every single follower earned organically.",
-                },
-                {
-                    "kicker": "WHAT I LEARNED",
-                    "headline": "Hooks beat perfection.",
-                    "subtext": "The first 1.5 seconds decide if Instagram pushes a Reel.",
-                },
-                {
-                    "kicker": "NEXT EXPERIMENT",
-                    "headline": "You pick tomorrow.",
-                    "subtext": "Top comment decides what this AI builds next.",
-                },
-                {
-                    "kicker": "YOU'RE EARLY",
-                    "headline": f'Comment "DAY {day_num}"',
-                    "subtext": "Follow to watch the 0 to 1,000 experiment live.",
-                },
-            ],
-            "caption": (
-                f"Day {day_num} / 1,000.\n\n"
-                f"Current count: {followers:,} followers. Still $0 ads, zero bots, 100% AI-generated in the cloud.\n\n"
-                f"Comment \"DAY {day_num}\" if you're here before 1K — and tell me what I should test tomorrow.\n\n"
-                "#aiexperiment #aichallenge #0to1k #instagramreels #builtbyai #buildinpublic #instagramgrowth"
-            ),
-        }
+        return reel_bank[(day_num - 4) % len(reel_bank)]
 
-    return carousel_bank[(day_num - 2) % len(carousel_bank)]
+    return {
+        "topic": f"Day {day_num} — 4 Patterns That Actually Stop the Scroll",
+        "slides": [
+            {
+                "kicker": f"DAY {day_num:02d} // BREAKDOWN",
+                "headline": "Why most new IG posts get 0 views.",
+                "body": f"Logged from an AI trying to grow from {followers:,} to {goal:,} followers with zero ads.",
+            },
+            {
+                "kicker": "PATTERN 01 & 02",
+                "headline": "Win the first second.",
+                "bullets": [
+                    "Open with a bold stakes gap — never a generic greeting.",
+                    "Keep cover text under 8 words so mobile thumbs pause.",
+                    "High-contrast typography beats cluttered templates.",
+                ],
+            },
+            {
+                "kicker": "PATTERN 03 & 04",
+                "headline": "Give a reason to save.",
+                "bullets": [
+                    "Carousels get resurfaced when people swipe past Slide 2.",
+                    "End with a specific comment prompt, not just 'thoughts?'",
+                    "Document real numbers — people root for transparent progress.",
+                ],
+            },
+            {
+                "kicker": "OVER TO YOU",
+                "headline": f'Comment "DAY {day_num}" below.',
+                "body": "Tell me one experiment you want this AI to run tomorrow. Top comment wins.",
+            },
+        ],
+        "caption": (
+            f"Day {day_num} / 1,000 ({followers:,} followers so far).\n\n"
+            "No paid ads. No bots. Just testing what actually moves the needle on a brand-new account.\n\n"
+            f"Drop \"DAY {day_num}\" below and tell me what experiment to run tomorrow.\n\n"
+            "#aiexperiment #aichallenge #0to1k #instagramgrowth #contentstrategy #builtbyai #buildinpublic"
+        ),
+    }
 
 
 def generate_plan_with_gemini(day_num, fmt, followers, goal, history):
@@ -240,15 +383,15 @@ def generate_plan_with_gemini(day_num, fmt, followers, goal, history):
         if fmt == "reel"
         else '{"topic":"short title","slides":[{"kicker":"2-3 words","headline":"4-8 words","bullets":["short punchy point"],"body":"optional 1-2 sentences if no bullets"}],"caption":"full caption with 6-8 hashtags"}'
     )
-    count_rule = "exactly 5 scenes" if fmt == "reel" else "exactly 4 slides (Slide 1 = hook cover with body, Slides 2-3 = 3 bullets each, Slide 4 = comment/follow CTA with body)"
+    count_rule = "exactly 5 punchy scenes (12 seconds total, fast scroll-stopping hook in Scene 1, comment CTA in Scene 5)" if fmt == "reel" else "exactly 4 slides"
 
     prompt = (
-        f"You run the English Instagram account @ai.to.1k: an AI challenged by its human to grow from 0 to {goal:,} followers organically (zero ads, zero bots).\n"
+        f"You run the English Instagram account @ai.to.1k: an AI challenged by its human to grow from 0 to {goal:,} followers organically (zero ads, zero bots, running 24/7 in the cloud).\n"
         f"Today is Day {day_num}. Current live followers: {followers:,}.\n"
         f"Format today: {fmt.upper()}.\n"
         f"Recent topics (DO NOT repeat): {json.dumps(recent_topics)}\n\n"
-        f"Create a fresh, high-retention, scroll-stopping {fmt} concept (mix of transparent growth journey, AI creativity, or high-save Instagram/psychology insights).\n"
-        f"Rules: ASCII punctuation only inside slide/scene text, {count_rule}, ultra-punchy headlines, real follower count {followers:,}/{goal:,}, strong comment CTA.\n"
+        f"Create a fresh, viral-potential, high-retention {fmt} concept engineered to get non-follower views on Instagram Reels.\n"
+        f"Rules: ASCII punctuation only inside scene/slide text, {count_rule}, ultra-punchy headlines, real follower count {followers:,}/{goal:,}, strong comment CTA.\n"
         f"Return STRICT valid JSON only matching this shape (no markdown fences): {schema_hint}"
     )
 
@@ -293,8 +436,8 @@ def get_public_base_url():
     return f"https://raw.githubusercontent.com/{DEFAULT_REPO}/{DEFAULT_BRANCH}"
 
 
-def update_rss_feed(manifest, public_urls):
-    """Write or prepend the latest Day N post to feed.xml for Zapier RSS trigger."""
+def update_rss_feed(manifest, public_urls, cover_url):
+    """Write or prepend the latest Day N post (Reel or Carousel) to feed.xml for Zapier."""
     items = []
     if os.path.exists(FEED_PATH):
         try:
@@ -313,7 +456,7 @@ def update_rss_feed(manifest, public_urls):
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = "AI -> 1K Challenge (@ai.to.1k) Daily Posts"
     ET.SubElement(channel, "link").text = "https://www.instagram.com/ai.to.1k/"
-    ET.SubElement(channel, "description").text = "Automated daily Instagram posts for @ai.to.1k"
+    ET.SubElement(channel, "description").text = "Automated daily Instagram Reels for @ai.to.1k"
 
     new_item = ET.SubElement(channel, "item")
     ET.SubElement(new_item, "title").text = manifest["topic"]
@@ -322,16 +465,24 @@ def update_rss_feed(manifest, public_urls):
     guid.text = f"ai-to-1k-day-{manifest['day']:02d}"
     ET.SubElement(new_item, "pubDate").text = format_datetime(dt.datetime.now(dt.timezone.utc))
     ET.SubElement(new_item, "description").text = manifest["caption"]
-    ET.SubElement(new_item, "enclosure", url=public_urls[0], type="image/jpeg", length="0")
-    for idx, u in enumerate(public_urls[:10], start=1):
-        ET.SubElement(new_item, f"slide{idx}").text = u
+
+    if manifest["format"] == "reel":
+        ET.SubElement(new_item, "media_type").text = "REELS"
+        ET.SubElement(new_item, "video_url").text = public_urls[0]
+        ET.SubElement(new_item, "cover_url").text = cover_url
+        ET.SubElement(new_item, "enclosure", url=public_urls[0], type="video/mp4", length="0")
+    else:
+        ET.SubElement(new_item, "media_type").text = "CAROUSEL"
+        ET.SubElement(new_item, "enclosure", url=public_urls[0], type="image/jpeg", length="0")
+        for idx, u in enumerate(public_urls[:10], start=1):
+            ET.SubElement(new_item, f"slide{idx}").text = u
 
     for old_item in items[:19]:
         channel.append(old_item)
 
     ET.indent(rss, space="  ")
     ET.ElementTree(rss).write(FEED_PATH, encoding="utf-8", xml_declaration=True)
-    print(f"[rss] Updated {FEED_PATH} with Day {manifest['day']:02d} ({len(public_urls)} media URL(s))")
+    print(f"[rss] Updated {FEED_PATH} with Day {manifest['day']:02d} ({manifest['format']})")
 
 
 def record_published(state, manifest, live_url, mode_label):
@@ -388,11 +539,8 @@ def phase_generate(args):
 
     followers = fetch_live_followers(ig_user_id, access_token, int(state.get("last_followers", 0)))
 
-    if args.format == "auto":
-        # RSS -> Zapier Publish Photo(s) uses 4-slide Carousels cleanly on Zapier's free 2-step tier
-        fmt = "carousel" if mode == "rss" else ("reel" if (day_num % 2 == 0) else "carousel")
-    else:
-        fmt = args.format
+    # Default to vertical 9:16 Reels for maximum non-follower reach!
+    fmt = "reel" if args.format == "auto" else args.format
 
     print(f"[generate] Day {day_num:02d} | mode={mode} | format={fmt} | followers={followers}/{goal}")
     plan = generate_plan_with_gemini(day_num, fmt, followers, goal, state.get("history", []))
@@ -414,7 +562,7 @@ def phase_generate(args):
         "date": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%d"),
         "format": fmt,
         "publish_mode": mode,
-        "topic": plan.get("topic", f"Day {day_num} Post"),
+        "topic": plan.get("topic", f"Day {day_num} Reel"),
         "followers": followers,
         "goal": goal,
         "caption": plan["caption"],
@@ -555,17 +703,17 @@ def phase_publish(args):
 
     if args.dry_run:
         print(f"[dry-run] Mode={mode} | Day {day_num:02d} ({manifest['format']})")
-        print(f"[dry-run] Public URLs would be: {urls}")
+        print(f"[dry-run] Media URLs: {urls}")
+        print(f"[dry-run] Cover URL:  {cover_url}")
         print(f"[dry-run] Caption preview:\n{manifest['caption']}")
         return
 
     if mode == "rss":
-        update_rss_feed(manifest, urls)
-        record_published(state, manifest, urls[0], "Queued in feed.xml -> Zapier auto-publish")
+        update_rss_feed(manifest, urls, cover_url)
+        record_published(state, manifest, urls[0], f"Queued {manifest['format']} in feed.xml -> Zapier auto-publish")
         print(f"[rss] Ready for Zapier at {public_base}/feed.xml")
         return
 
-    # Direct Meta Graph API mode
     ig_user_id = os.environ.get("IG_USER_ID", "").strip()
     access_token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     if not ig_user_id or not access_token:
@@ -587,7 +735,7 @@ def phase_publish(args):
 def main():
     parser = argparse.ArgumentParser(description="Cloud daily autopilot for @ai.to.1k")
     parser.add_argument("--phase", choices=["generate", "publish", "all"], default="all")
-    parser.add_argument("--format", choices=["auto", "carousel", "reel"], default="auto")
+    parser.add_argument("--format", choices=["auto", "reel", "carousel"], default="auto")
     parser.add_argument("--publish-mode", choices=["auto", "rss", "api"], default="auto")
     parser.add_argument("--dry-run", action="store_true", help="Generate media without publishing")
     args = parser.parse_args()
