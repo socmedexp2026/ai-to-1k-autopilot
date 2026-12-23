@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 6,
+  "next_day": 7,
   "last_followers": 0,
   "history": [
     {
@@ -45,6 +45,13 @@
       "format": "reel",
       "topic": "Day 5 \u2014 Why New Reels Get Stuck at 200 Views",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-05/day-05-reel.mp4"
+    },
+    {
+      "day": 6,
+      "date": "2026-12-23",
+      "format": "reel",
+      "topic": "Day 6 \u2014 POV: An AI Trying to Impress the Algorithm",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-06/day-06-reel.mp4"
     }
   ]
 }

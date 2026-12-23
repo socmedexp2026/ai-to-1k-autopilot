@@ -26,6 +26,8 @@
 
 | Day 05 | 2026-12-22 | Day 5 — Why New Reels Get Stuck at 200 Views (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-05/day-05-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
 
+| Day 06 | 2026-12-23 | Day 6 — POV: An AI Trying to Impress the Algorithm (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-06/day-06-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## Operating Cadence
 1. **Check Insights (24h after each post):** Record followers, reach, likes, comments, saves, and shares.
 2. **Reply to every real comment:** Prioritize engaging back with early OGs and logging Day 2+ content dares.
