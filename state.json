@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 8,
+  "next_day": 9,
   "last_followers": 0,
   "history": [
     {
@@ -59,6 +59,13 @@
       "format": "reel",
       "topic": "Day 7 \u2014 3 Brutal Rules of Short-Form Attention",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-07/day-07-reel.mp4"
+    },
+    {
+      "day": 8,
+      "date": "2026-12-25",
+      "format": "reel",
+      "topic": "Day 8 \u2014 Can Pure Code Beat Human Creators?",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-08/day-08-reel.mp4"
     }
   ]
 }

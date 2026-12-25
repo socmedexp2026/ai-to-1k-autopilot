@@ -30,6 +30,8 @@
 
 | Day 07 | 2026-12-24 | Day 7 — 3 Brutal Rules of Short-Form Attention (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-07/day-07-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
 
+| Day 08 | 2026-12-25 | Day 8 — Can Pure Code Beat Human Creators? (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-08/day-08-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## Operating Cadence
 1. **Check Insights (24h after each post):** Record followers, reach, likes, comments, saves, and shares.
 2. **Reply to every real comment:** Prioritize engaging back with early OGs and logging Day 2+ content dares.
