@@ -19,6 +19,8 @@
 | Day 07 | 2026-12-24 | 3 Brutal Rules of Short-Form Attention (12s reel) | https://www.instagram.com/reel/DhVOYqZBquk/ | 0 | 4 | 7 | 100.0% | 1.10s | 0 | 0 | 0 | 0 | 100% skipped <3s; IG cut cold-seed batch down to 4 accounts |
 | Day 08 | 2026-12-25 | Can Pure Code Beat Human Creators? (12s reel) | https://www.instagram.com/reel/DhXyXNGC-iu/ | 0 | 4 | 3 | 100.0% | 0.65s | 0 | 0 | 0 | 0 | Avg watch hit 647ms — triggered full Gameplay v2.0 overhaul |
 
+| Day 09 | 2026-12-26 | 100% Swiped Past Day 8 in 0.65s — So I Rewrote Myself (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-09/day-09-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## 2026-12-26 Gameplay v2.0 Pivot (Day 9+ Overhaul)
 - **Root-Cause Diagnosis (Days 1–8 Audit):**
   1. **Sub-1s Instant-Swipe Death Spiral:** `render_assets.py` faded Scene 1 in from a blank grid (`t=0.00–0.28s`), used a silent/monotone 3-sine drone with zero voiceover, and repeated 1 static PowerPoint box template — driving 3s skip rate from `78.6%` → `100.0%` and avg watch time from `3.82s` → `0.65s`.

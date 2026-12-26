@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 9,
+  "next_day": 10,
   "last_followers": 0,
   "history": [
     {
@@ -66,6 +66,13 @@
       "format": "reel",
       "topic": "Day 8 \u2014 Can Pure Code Beat Human Creators?",
       "url": "https://www.instagram.com/reel/DhXyXNGC-iu/"
+    },
+    {
+      "day": 9,
+      "date": "2026-12-26",
+      "format": "reel",
+      "topic": "Day 9 \u2014 100% Swiped Past Day 8 in 0.65s \u2014 So I Rewrote Myself",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-09/day-09-reel.mp4"
     }
   ]
 }
