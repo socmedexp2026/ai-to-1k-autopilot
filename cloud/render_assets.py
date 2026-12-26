@@ -35,6 +35,14 @@ except ImportError:  # pragma: no cover
     edge_tts = None
 
 try:
+    import piper_tts as _piper_mod
+except ImportError:  # pragma: no cover
+    try:
+        import piper as _piper_mod
+    except ImportError:
+        _piper_mod = None
+
+try:
     import imageio_ffmpeg
 except ImportError:  # pragma: no cover
     imageio_ffmpeg = None
@@ -756,9 +764,44 @@ def _synthetic_words(text, duration):
     return [{"start": 0.06 + i * step, "dur": step * 0.92, "text": t} for i, t in enumerate(tokens)]
 
 
+def _synthesize_piper_tts_scenes(scenes, cfg, tmp_dir):
+    """Offline local neural TTS fallback via piper-tts (immune to cloud IP blocks)."""
+    if _piper_mod is None:
+        return None
+    piper_voice_name = str(cfg.get("piper_voice", "en_US-ryan-medium") or "en_US-ryan-medium")
+    cache_dir = os.path.join(os.path.expanduser("~"), ".cache", "piper-voices")
+    os.makedirs(cache_dir, exist_ok=True)
+    model_path = os.path.join(cache_dir, f"{piper_voice_name}.onnx")
+    if not os.path.exists(model_path):
+        subprocess.run(
+            [sys.executable, "-m", "piper_tts.download_voices", piper_voice_name, "--download-dir", cache_dir],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=120,
+        )
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(f"Piper voice model not found after download: {model_path}")
+
+    voice_obj = _piper_mod.PiperVoice.load(model_path)
+    syn_cfg = _piper_mod.SynthesisConfig(length_scale=float(cfg.get("piper_length_scale", 0.92)))
+    results = []
+    for idx, sc in enumerate(scenes):
+        vo_text = _scene_voice_text(sc)
+        if not vo_text:
+            results.append((None, []))
+            continue
+        wav_path = os.path.join(tmp_dir, f"tts_piper_{idx:02d}.wav")
+        with wave.open(wav_path, "wb") as wf:
+            voice_obj.synthesize_wav(vo_text, wf, syn_config=syn_cfg)
+        results.append((wav_path, []))
+    return results
+
+
 def _prepare_scene_timings(scenes, cfg, default_scene_len, ffmpeg_exe, tmp_dir, sr=44100):
-    """Synthesize per-scene edge-tts voiceovers (with graceful fallback) and compute exact durations."""
-    enable_tts = bool(cfg.get("enable_tts", True)) and (edge_tts is not None) and (np is not None)
+    """Synthesize per-scene neural voiceovers (edge-tts -> offline piper-tts -> synth fallback) and compute exact durations."""
+    want_tts = bool(cfg.get("enable_tts", True)) and (np is not None)
+    enable_edge = want_tts and (edge_tts is not None)
     voice = str(cfg.get("voice", "en-US-AndrewNeural") or "en-US-AndrewNeural")
     voice_rate = str(cfg.get("voice_rate", "+10%") or "+10%")
 
@@ -780,11 +823,19 @@ def _prepare_scene_timings(scenes, cfg, default_scene_len, ffmpeg_exe, tmp_dir, 
         return await asyncio.gather(*[_synth_one(i, s) for i, s in enumerate(scenes)])
 
     raw_tts = None
-    if enable_tts:
+    if enable_edge:
         try:
             raw_tts = asyncio.run(_run_all_tts())
         except Exception as exc:
-            print(f"[warn] edge-tts synthesis failed ({exc}); falling back to synth-only mode.")
+            print(f"[warn] edge-tts synthesis failed ({exc}); trying offline piper-tts fallback.")
+            raw_tts = None
+
+    if raw_tts is None and want_tts and (_piper_mod is not None):
+        try:
+            raw_tts = _synthesize_piper_tts_scenes(scenes, cfg, tmp_dir)
+            print("[tts] Synthesized local neural voiceover via piper-tts.")
+        except Exception as exc:
+            print(f"[warn] piper-tts fallback failed ({exc}); falling back to synth-only mode.")
             raw_tts = None
 
     t_cursor = 0.0
