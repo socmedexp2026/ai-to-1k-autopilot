@@ -2,8 +2,8 @@ name: Daily Instagram 1K Challenge Autopilot
 
 on:
   schedule:
-    # Runs every day at 12:00 UTC = 7:00 PM Asia/Bangkok (UTC+7), even when your PC is off.
-    - cron: '0 12 * * *'
+    # Runs daily at 16:30 UTC (11:30 AM EST / 8:30 AM PST / 4:30 PM UK / 11:30 PM WIB).
+    - cron: '30 16 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,13 +21,14 @@ on:
           - reel
           - carousel
       custom_instruction:
-        description: 'Optional one-off instruction or topic for this run (e.g. "Make a Reel about AI coding at 3AM")'
+        description: 'Optional one-off instruction or topic for this run (e.g. "Make a 3-second optical illusion test")'
         required: false
         default: ''
         type: string
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   daily-post:
@@ -41,18 +42,28 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies & fonts
+      - name: Install dependencies, ffmpeg & modern fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-dejavu-core
+          sudo apt-get install -y -qq \
+            ffmpeg \
+            fonts-dejavu-core \
+            fonts-inter \
+            fonts-space-grotesk-ttf \
+            fonts-bebas-neue \
+            fonts-jetbrains-mono \
+            fonts-noto-color-emoji \
+            fonts-liberation
           pip install -r requirements.txt
 
-      - name: Phase 1 — Generate today's branded post
+      - name: Phase 1 — Generate today's Gameplay v2.0 post
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_API_BASE: ${{ vars.IG_API_BASE || 'https://graph.instagram.com/v22.0' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
           CUSTOM_INSTRUCTION: ${{ inputs.custom_instruction || '' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}

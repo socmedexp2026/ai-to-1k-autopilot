@@ -3,6 +3,13 @@
   "default_format": "reel",
   "scene_duration_seconds": 2.4,
   "goal_followers": 1000,
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+10%",
+  "enable_tts": true,
+  "visual_theme": "auto",
+  "target_lufs": -13,
+  "show_follower_bar": false,
+  "max_hashtags": 5,
   "extra_hashtags": [],
   "custom_cta": ""
 }
