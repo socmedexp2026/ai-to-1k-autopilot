@@ -1,0 +1,42 @@
+name: Sync Instagram Insights Snapshot
+
+on:
+  schedule:
+    # 02:00 UTC every 3 days = 9:00 AM WIB (UTC+7), 1 hour before the 10:00 AM WIB 3-day swarm cycle
+    - cron: '0 2 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install HTTP dependency
+        run: pip install -q requests
+
+      - name: Pull 14-day Windsor.ai Instagram snapshot
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+        run: python cloud/sync_insights.py
+
+      - name: Commit metrics-snapshot.json if updated
+        run: |
+          if [ -f metrics-snapshot.json ]; then
+            git config user.name "ai-to-1k-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add metrics-snapshot.json
+            if ! git diff --cached --quiet; then
+              git commit -m "metrics: sync Instagram insights snapshot (run #${{ github.run_number }})"
+              git push
+            fi
+          fi

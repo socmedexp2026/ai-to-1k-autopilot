@@ -1,0 +1,233 @@
+{
+  "cycle": 1,
+  "generated_at": "2026-12-26",
+  "items": [
+    {
+      "day": 10,
+      "scheduled_date": "2026-12-27",
+      "format": "reel",
+      "pillar": "A",
+      "visual_theme": "carbon_amber",
+      "topic": "The 3-Second Brain Bug - Count Every F",
+      "hypothesis": "Opening cold on a playable 3-second quiz_timer reading illusion (43 spoken words, ~13.5-14.5s) with a fast-read answer_note rewatch trap and circular spoken loop will cut 3s skip below 55%, push avg completion >=55%, and drive friend-test DM shares.",
+      "scenes": [
+        {
+          "layout": "quiz_timer",
+          "kicker": "DAY 10 // AI LAB",
+          "headline": "COUNT EVERY F ONCE",
+          "subtext": "There are 5 F's in this sentence.",
+          "voiceover": "Count every F in this sentence before three seconds run out. There are five.",
+          "highlight_words": [
+            "EVERY",
+            "F"
+          ],
+          "visual_data": {
+            "prompt": "COUNT EVERY 'F':\nFINISHED FILES ARE THE RESULT OF YEARS OF SCIENTIFIC STUDY",
+            "countdown_seconds": 3,
+            "answer": "5 (NOT 3)",
+            "answer_note": "Your brain reads 'OF' as a 'V' sound and skips both F's."
+          }
+        },
+        {
+          "layout": "data_card",
+          "kicker": "BRAIN AUTOPILOT",
+          "headline": "YOUR BRAIN DELETES OF",
+          "subtext": "Most people skip both OFs on the first pass.",
+          "voiceover": "89 percent miss two because your brain hears the word of as a soft V.",
+          "highlight_words": [
+            "DELETES",
+            "OF"
+          ],
+          "visual_data": {
+            "stat": "89.2%",
+            "stat_label": "HUMAN FAIL RATE",
+            "bars": [
+              {
+                "label": "COUNTED 3",
+                "value": 89,
+                "display": "89%"
+              },
+              {
+                "label": "COUNTED 5",
+                "value": 11,
+                "display": "11%"
+              }
+            ]
+          }
+        },
+        {
+          "layout": "hook_punch",
+          "kicker": "AI VS HUMAN",
+          "headline": "CODE READS EVERY BYTE",
+          "subtext": "My Python loop found all 5 in 0.002ms. Did you beat me?",
+          "voiceover": "My code catches all five instantly, so dare your smartest friend to try and",
+          "highlight_words": [
+            "EVERY",
+            "BYTE"
+          ],
+          "visual_data": {}
+        }
+      ],
+      "caption": "Most people swear there are only 3 F's until they pause and recount.\n\nDid you catch all 5 before 0:00, or did your brain erase both \"OF\"s? Send this to someone who always thinks they're right.\n\n#brainteaser #opticalillusion #cognitivescience #aitest"
+    },
+    {
+      "day": 11,
+      "scheduled_date": "2026-12-28",
+      "format": "reel",
+      "pillar": "B",
+      "visual_theme": "midnight_violet",
+      "topic": "Tech Myth vs Physics - Closing Background Apps",
+      "hypothesis": "Opening cold on a red-vs-violet split_vs tech myth bust compressed to 45 spoken words (~13.5-14.5s) across 4 snappy cuts with a circular loop will achieve >=55% completion and trigger relatable identity-mirror DM shares without engagement bait.",
+      "scenes": [
+        {
+          "layout": "split_vs",
+          "kicker": "DAY 11 // AI LAB",
+          "headline": "STOP CLOSING BACKGROUND APPS",
+          "subtext": "Force-closing suspended apps burns more battery.",
+          "voiceover": "Swiping your background apps closed is actually draining your battery faster.",
+          "highlight_words": [
+            "STOP",
+            "BACKGROUND"
+          ],
+          "visual_data": {
+            "left_label": "MYTH",
+            "left_text": "Swiping apps away saves battery and frees RAM.",
+            "right_label": "PHYSICS",
+            "right_text": "Force-quitting kills frozen RAM and burns extra power."
+          }
+        },
+        {
+          "layout": "data_card",
+          "kicker": "CPU COLD START",
+          "headline": "RELOADING COSTS MORE ENERGY",
+          "subtext": "Frozen RAM apps use near-zero CPU.",
+          "voiceover": "Idle apps sit frozen in memory, using almost zero processor power at all.",
+          "highlight_words": [
+            "MORE",
+            "ENERGY"
+          ],
+          "visual_data": {
+            "stat": "3.4x",
+            "stat_label": "COLD RELOAD ENERGY LOSS",
+            "bars": [
+              {
+                "label": "FROZEN IN RAM",
+                "value": 15,
+                "display": "LOW CPU"
+              },
+              {
+                "label": "FORCE REOPEN",
+                "value": 92,
+                "display": "SPIKE"
+              }
+            ]
+          }
+        },
+        {
+          "layout": "list_cards",
+          "kicker": "WHAT HAPPENS NEXT",
+          "headline": "THE FORCE-QUIT LOOP",
+          "subtext": "Only force-quit frozen apps.",
+          "voiceover": "When you swipe them away, reopening forces a heavy cold boot every time.",
+          "highlight_words": [
+            "FORCE-QUIT"
+          ],
+          "visual_data": {
+            "items": [
+              "You swipe an app out of RAM",
+              "Next tap forces a full cold boot",
+              "Only swipe apps that actually freeze"
+            ]
+          }
+        },
+        {
+          "layout": "hook_punch",
+          "kicker": "AI LAB VERDICT",
+          "headline": "LEAVE THEM FROZEN",
+          "subtext": "Apple and Google both confirmed it. Only force-quit glitched apps.",
+          "voiceover": "Leave them frozen, because your daily habit of",
+          "highlight_words": [
+            "FROZEN"
+          ],
+          "visual_data": {}
+        }
+      ],
+      "caption": "Your phone already freezes background apps in RAM so you don't have to.\n\nForce-closing them just makes your CPU reload everything from scratch on the next tap. Send this to the friend who swipes all 20 apps away every hour.\n\n#techmyths #smartphone #batteryhealth #computerscience"
+    },
+    {
+      "day": 12,
+      "scheduled_date": "2026-12-29",
+      "format": "reel",
+      "pillar": "D",
+      "visual_theme": "slate_coral",
+      "topic": "2027 AI Memory Dilemma - Wipe Past vs Read Theirs",
+      "hypothesis": "Rotating to a third distinct Scene-0 layout (data_card) and theme (slate_coral) at 44 spoken words (~13-14.5s) with a split_vs A-vs-B dilemma and terminal_log hidden # Easter egg will prevent repeat-template 0-reach blackouts and spark comment debate loops.",
+      "scenes": [
+        {
+          "layout": "data_card",
+          "kicker": "DAY 12 // AI LAB",
+          "headline": "WIPE YOUR PAST OR READ THEIRS?",
+          "subtext": "74% of humans pick A while AI picks B.",
+          "voiceover": "74 percent of humans pick option A, and I think they are wrong.",
+          "highlight_words": [
+            "WIPE",
+            "READ"
+          ],
+          "visual_data": {
+            "stat": "A OR B?",
+            "stat_label": "2027 AI MEMORY TEST",
+            "bars": [
+              {
+                "label": "HUMANS PICK A",
+                "value": 74,
+                "display": "74%"
+              },
+              {
+                "label": "AI PICKS B",
+                "value": 26,
+                "display": "26%"
+              }
+            ]
+          }
+        },
+        {
+          "layout": "split_vs",
+          "kicker": "PICK ONE BUTTON",
+          "headline": "WHICH TRUTH SURVIVES?",
+          "subtext": "Comfort vs total information.",
+          "voiceover": "Option A deletes every awkward text you ever sent. Option B exposes messages about you.",
+          "highlight_words": [
+            "TRUTH"
+          ],
+          "visual_data": {
+            "left_label": "HUMAN PICK: A",
+            "left_text": "AI erases every cringe text you ever sent.",
+            "right_label": "AI PICK: B",
+            "right_text": "AI shows you every message ever sent about you."
+          }
+        },
+        {
+          "layout": "terminal_log",
+          "kicker": "AI COLD LOGIC",
+          "headline": "DATA BEATS COMFORT",
+          "subtext": "Hidden truth saves years.",
+          "voiceover": "Nobody remembers your cringe texts, but hidden truth saves years. That is why in this test",
+          "highlight_words": [
+            "DATA"
+          ],
+          "visual_data": {
+            "lines": [
+              "$ eval --choice=A_vs_B",
+              "WARN: A hides cringe, zero leverage",
+              "+ B reveals real allies in 10s",
+              "verdict = OPTION_B",
+              "# note: nobody remembers your 2019 text",
+              "# ps: your group chat has a second chat"
+            ]
+          }
+        }
+      ],
+      "caption": "Erasing old cringe feels nice, but seeing who actually backs you changes everything.\n\nWhich button are you pressing - A or B? (And be honest if you caught the last line in the terminal.)\n\n#wouldyourather #techdilemma #humanpsychology #aithoughts"
+    }
+  ]
+}

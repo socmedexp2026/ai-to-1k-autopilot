@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -35,6 +36,8 @@ GROWTH_LOG_PATH = os.path.join(ROOT_DIR, "growth-log.md")
 FEED_PATH = os.path.join(ROOT_DIR, "feed.xml")
 POSTS_DIR = os.path.join(ROOT_DIR, "posts")
 MEDIA_ROOT = os.path.join(ROOT_DIR, "published_media")
+QUEUED_MEDIA_ROOT = os.path.join(ROOT_DIR, "queued_media")
+CONTENT_QUEUE_PATH = os.path.join(ROOT_DIR, "content-queue.json")
 
 IG_API_BASE = os.environ.get("IG_API_BASE", "https://graph.instagram.com/v22.0").rstrip("/")
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "socmedexp2026/ai-to-1k-autopilot").strip()
@@ -1904,7 +1907,7 @@ def _is_valid_plan(plan, fmt):
 
     if fmt == "reel":
         scenes = plan.get("scenes")
-        if not isinstance(scenes, list) or len(scenes) < 4:
+        if not isinstance(scenes, list) or len(scenes) < 3:
             return False
         for s in scenes:
             if not isinstance(s, dict) or not s.get("headline"):
@@ -2186,6 +2189,111 @@ def record_published(state, manifest, live_url, mode_label):
     print(f"[state] Advanced to Day {state['next_day']}.")
 
 
+def _try_promote_queued_reel(day_num, args_format, mode, followers, goal, custom_instruction):
+    """Priority 1: Promote a pre-rendered, verified Reel from queued_media/day-XX/."""
+    if custom_instruction:
+        return None
+
+    queued_dir = os.path.join(QUEUED_MEDIA_ROOT, f"day-{day_num:02d}")
+    queued_manifest_path = os.path.join(queued_dir, "manifest.json")
+    if not os.path.exists(queued_manifest_path):
+        return None
+
+    try:
+        with open(queued_manifest_path, "r", encoding="utf-8") as f:
+            queued_manifest = json.load(f)
+    except Exception as exc:
+        print(f"[warn] Could not read {queued_manifest_path} ({exc}); falling back.")
+        return None
+
+    queued_fmt = str(queued_manifest.get("format", "")).strip().lower()
+    if not queued_fmt or args_format not in ("auto", queued_fmt):
+        return None
+
+    expected_mp4 = f"day-{day_num:02d}-reel.mp4"
+    expected_cover = f"day-{day_num:02d}-cover.jpg"
+    src_mp4 = os.path.join(queued_dir, expected_mp4)
+    src_cover = os.path.join(queued_dir, expected_cover)
+
+    ref_files = queued_manifest.get("files") or []
+    if ref_files:
+        cand_mp4 = os.path.join(ROOT_DIR, str(ref_files[0]))
+        if os.path.exists(cand_mp4):
+            src_mp4 = cand_mp4
+    ref_cover = queued_manifest.get("cover") or ""
+    if ref_cover:
+        cand_cover = os.path.join(ROOT_DIR, str(ref_cover))
+        if os.path.exists(cand_cover):
+            src_cover = cand_cover
+
+    if not (os.path.exists(src_mp4) and os.path.exists(src_cover)):
+        print(f"[warn] Queued media missing MP4/cover in {queued_dir}; falling back.")
+        return None
+
+    day_dir = os.path.join(MEDIA_ROOT, f"day-{day_num:02d}")
+    os.makedirs(day_dir, exist_ok=True)
+    dst_mp4 = os.path.join(day_dir, expected_mp4)
+    dst_cover = os.path.join(day_dir, expected_cover)
+    shutil.copy2(src_mp4, dst_mp4)
+    shutil.copy2(src_cover, dst_cover)
+
+    promoted = dict(queued_manifest)
+    promoted["day"] = day_num
+    promoted["date"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%d")
+    promoted["format"] = queued_fmt
+    promoted["pillar"] = promoted.get("pillar", "A")
+    promoted["publish_mode"] = mode
+    promoted["topic"] = clean_topic_title(promoted.get("topic", f"Day {day_num} Reel"), day_num)
+    promoted["followers"] = followers
+    promoted["goal"] = goal
+    promoted["files"] = [os.path.relpath(dst_mp4, ROOT_DIR).replace("\\", "/")]
+    promoted["cover"] = os.path.relpath(dst_cover, ROOT_DIR).replace("\\", "/")
+
+    manifest_path = os.path.join(day_dir, "manifest.json")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(promoted, f, indent=2)
+        f.write("\n")
+
+    print(
+        f"[queue] Promoted pre-rendered {queued_fmt} from queued_media/day-{day_num:02d}/ "
+        f"-> published_media/day-{day_num:02d}/ (zero re-render)."
+    )
+    print(f"[generate] Manifest saved: {manifest_path}")
+    return manifest_path
+
+
+def _load_queued_script_item(day_num, fmt, custom_instruction):
+    """Priority 2: Load a matching day blueprint from content-queue.json."""
+    if custom_instruction or not os.path.exists(CONTENT_QUEUE_PATH):
+        return None
+
+    try:
+        with open(CONTENT_QUEUE_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as exc:
+        print(f"[warn] Could not read {CONTENT_QUEUE_PATH} ({exc}); falling back.")
+        return None
+
+    items = data.get("items", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        try:
+            item_day = int(item.get("day", -1))
+        except (TypeError, ValueError):
+            continue
+        if item_day != day_num:
+            continue
+        item_fmt = str(item.get("format", "reel")).strip().lower()
+        if item_fmt != fmt:
+            continue
+        candidate = json.loads(json.dumps(item))
+        if _is_valid_plan(candidate, fmt):
+            return candidate
+        print(f"[warn] Queued content-queue.json item for Day {day_num:02d} failed validation; falling back.")
+    return None
+
+
 def phase_generate(args):
     config = load_config()
     if config.get("paused") and not os.environ.get("CUSTOM_INSTRUCTION", "").strip():
@@ -2213,28 +2321,63 @@ def phase_generate(args):
     windsor_summary = (windsor_data or {}).get("summary_text", "")
 
     print(f"[generate] Day {day_num:02d} | mode={mode} | format={fmt} | followers={followers}/{goal}")
-    plan, used_llm = generate_plan(
-        day_num,
-        fmt,
-        followers,
-        goal,
-        state.get("history", []),
-        instructions=instructions,
-        overrides=overrides,
-        windsor_summary=windsor_summary,
+
+    # Priority 1: Pre-rendered verified Reel in queued_media/day-{day_num:02d}/
+    promoted_manifest = _try_promote_queued_reel(
+        day_num, args.format, mode, followers, goal, custom_instruction
     )
-    plan = apply_config_to_plan(
-        plan,
-        config,
-        custom_instruction="" if used_llm else custom_instruction,
-        overrides=None if used_llm else overrides,
-    )
+    if promoted_manifest:
+        return promoted_manifest
+
+    # Priority 2: Script blueprint in content-queue.json
+    render_config = dict(config)
+    queued_item = _load_queued_script_item(day_num, fmt, custom_instruction)
+    if queued_item is not None:
+        if queued_item.get("visual_theme"):
+            render_config["visual_theme"] = queued_item["visual_theme"]
+        print(
+            f"[queue] Loaded Day {day_num:02d} script blueprint from content-queue.json "
+            f"(pillar={queued_item.get('pillar', 'A')}, theme={render_config.get('visual_theme', 'auto')})."
+        )
+        plan = {
+            "pillar": queued_item.get("pillar", "A"),
+            "topic": queued_item.get("topic", f"Day {day_num} Reel"),
+            "caption": queued_item.get("caption", ""),
+        }
+        if fmt == "reel":
+            plan["scenes"] = queued_item["scenes"]
+        else:
+            plan["slides"] = queued_item["slides"]
+        plan = apply_config_to_plan(
+            plan,
+            render_config,
+            custom_instruction="",
+            overrides=None,
+        )
+    else:
+        # Priority 3: Fallback to existing LLM (GEMINI_API_KEY -> GitHub Models) -> 24-script bank
+        plan, used_llm = generate_plan(
+            day_num,
+            fmt,
+            followers,
+            goal,
+            state.get("history", []),
+            instructions=instructions,
+            overrides=overrides,
+            windsor_summary=windsor_summary,
+        )
+        plan = apply_config_to_plan(
+            plan,
+            render_config,
+            custom_instruction="" if used_llm else custom_instruction,
+            overrides=None if used_llm else overrides,
+        )
 
     day_dir = os.path.join(MEDIA_ROOT, f"day-{day_num:02d}")
     os.makedirs(day_dir, exist_ok=True)
 
     if fmt == "reel":
-        scene_len = float(config.get("scene_duration_seconds", 2.4))
+        scene_len = float(render_config.get("scene_duration_seconds", 2.4))
         mp4_path, cover_path = render_reel(
             day_num,
             followers,
@@ -2242,7 +2385,7 @@ def phase_generate(args):
             plan["scenes"],
             day_dir,
             scene_len=scene_len,
-            config=config,
+            config=render_config,
         )
         files = [os.path.relpath(mp4_path, ROOT_DIR).replace("\\", "/")]
         cover_rel = os.path.relpath(cover_path, ROOT_DIR).replace("\\", "/")

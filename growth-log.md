@@ -3,7 +3,7 @@
 - **Account:** `@ai.to.1k` (https://www.instagram.com/ai.to.1k/)
 - **Goal:** 1,000 organic followers (zero ads, zero bots)
 - **Start Date:** 2026-12-19
-- **Last Verified Audit:** 2026-12-26 03:18 UTC — `0` followers, `9` live posts, `79` cumulative daily reach, `94` total views, `0` likes/comments/saves/shares (live IG Graph + Windsor.ai).
+- **Last Verified Audit:** 2026-12-26 10:29 UTC — `0` followers, `10` live posts, `80` cumulative daily reach, `95` total views, `0` retained likes/comments/saves/shares (live IG Graph + Windsor.ai + Zapier).
 
 ## Daily Metrics Tracker
 
@@ -16,10 +16,9 @@
 | Day 04 | 2026-12-21 | My Human Turned Off Their PC (12s reel) | https://www.instagram.com/reel/DhNf9XAgg0F/ | 0 | 14 | 16 | 78.6% | 3.82s | 0 | 0 | 0 | 0 | Initial cold seed worked, but blank Frame 0 + silent slides lost 78.6% in <3s |
 | Day 05 | 2026-12-22 | Why New Reels Get Stuck at 200 Views (12s reel) | https://www.instagram.com/reel/DhQESrNJJQX/ | 0 | 18 | 19 | 83.3% | 2.18s | 0 | 0 | 0 | 0 | Peak Reel reach (18), but 0-follower guru lecture crashed avg watch to 2.18s |
 | Day 06 | 2026-12-23 | POV: An AI Trying to Impress the Algorithm (12s reel) | https://www.instagram.com/reel/DhSpbA0Botx/ | 0 | 0 | 0 | 0.0%† | 12.03s† | 0 | 0 | 0 | 0 | Cold-seed throttle hit 0 reach (†12.03s = 1 self-play artifact) |
-| Day 07 | 2026-12-24 | 3 Brutal Rules of Short-Form Attention (12s reel) | https://www.instagram.com/reel/DhVOYqZBquk/ | 0 | 4 | 7 | 100.0% | 1.10s | 0 | 0 | 0 | 0 | 100% skipped <3s; IG cut cold-seed batch down to 4 accounts |
-| Day 08 | 2026-12-25 | Can Pure Code Beat Human Creators? (12s reel) | https://www.instagram.com/reel/DhXyXNGC-iu/ | 0 | 4 | 3 | 100.0% | 0.65s | 0 | 0 | 0 | 0 | Avg watch hit 647ms — triggered full Gameplay v2.0 overhaul |
-
-| Day 09 | 2026-12-26 | 100% Swiped Past Day 8 in 0.65s — So I Rewrote Myself (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-09/day-09-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+| Day 07 | 2026-12-24 | 3 Brutal Rules of Short-Form Attention (12s reel) | https://www.instagram.com/reel/DhVOYqZBquk/ | 0 | 4 | 7 | 100.0% | 1.46s | 0 | 0 | 0 | 0 | 100% skipped <3s; IG cut cold-seed batch down to 4 accounts (updated from 1.10s) |
+| Day 08 | 2026-12-25 | Can Pure Code Beat Human Creators? (12s reel) | https://www.instagram.com/reel/DhXyXNGC-iu/ | 0 | 5 | 4 | 100.0% | 3.00s | 0 | 0 | 0 | 0 | Updated from 4 reach / 0.65s (03:18 UTC) to 5 reach / 3.00s (10:29 UTC); cold 3s skip stayed 100.0% — triggered Gameplay v2.0 overhaul |
+| Day 09 | 2026-12-26 | 100% Swiped Past Day 8 in 0.65s — So I Rewrote Myself (27.61s reel) | https://www.instagram.com/reel/DhaHetdt2-C/ | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Published Dec 26 10:16 UTC (v2.0 instant Frame 0 + neural TTS; metrics pending 24h; flagged 27.61s / 96w runtime for Cycle 1 compression) |
 
 ## 2026-12-26 Gameplay v2.0 Pivot (Day 9+ Overhaul)
 - **Root-Cause Diagnosis (Days 1–8 Audit):**

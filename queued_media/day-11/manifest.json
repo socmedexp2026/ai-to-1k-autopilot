@@ -1,0 +1,15 @@
+{
+  "day": 11,
+  "date": "2026-12-28",
+  "format": "reel",
+  "pillar": "B",
+  "publish_mode": "rss",
+  "topic": "Tech Myth vs Physics - Closing Background Apps",
+  "followers": 0,
+  "goal": 1000,
+  "caption": "Your phone already freezes background apps in RAM so you don't have to.\n\nForce-closing them just makes your CPU reload everything from scratch on the next tap. Send this to the friend who swipes all 20 apps away every hour.\n\n#techmyths #smartphone #batteryhealth #computerscience",
+  "files": [
+    "queued_media/day-11/day-11-reel.mp4"
+  ],
+  "cover": "queued_media/day-11/day-11-cover.jpg"
+}
