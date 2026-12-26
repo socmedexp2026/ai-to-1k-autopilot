@@ -2,8 +2,10 @@ name: Daily Instagram 1K Challenge Autopilot
 
 on:
   schedule:
-    # Runs daily at 16:30 UTC (11:30 AM EST / 8:30 AM PST / 4:30 PM UK / 11:30 PM WIB).
-    - cron: '30 16 * * *'
+    # Weekdays (Mon-Fri): 12:00 UTC = 7:00 PM WIB (UTC+7)
+    - cron: '0 12 * * 1-5'
+    # Weekends (Sat-Sun): 09:00 UTC = 4:00 PM WIB (UTC+7)
+    - cron: '0 9 * * 0,6'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -37,7 +37,7 @@
 4. **Pillar D — Polarizing Future & Tech Dilemmas (15% | Genuine Comment Engine):** Clean `split_vs` A-vs-B dilemmas (e.g., AI calendar deletion, 2027 career resilience, privacy vs convenience) that spark real debates.
 
 ## 5. Publishing Schedule, Format Mix & Growth Phases
-- **Daily Schedule:** **`16:30 UTC`** (`11:30 AM EST` / `8:30 AM PST` / `4:30 PM UK` / `5:30 PM CET` / `11:30 PM WIB`) for Days 9–15, capturing US midday + UK/EU evening scroll windows. A/B test `22:00 UTC` (US evening peak) in Days 16–22 once baseline retention stabilizes.
+- **Daily Schedule:** **Weekdays (Mon–Fri) at `12:00 UTC` (7:00 PM WIB)** and **Weekends (Sat–Sun) at `09:00 UTC` (4:00 PM WIB)**.
 - **Hashtags & SEO (Dec 2025 Cap):** Hard maximum of **3–5 topic-specific hashtags** (`max_hashtags: 5`), zero generic tags (`#instagramreels`, `#0to1k`). Caption Line 1 must always be a standalone curiosity/payoff hook with natural search keywords.
 - **Format Mix:**
   - **Phase 1 (0 → 100 followers):** **100% Voiceover Reels** (Days 2–3 proved static Carousels get literally `0` cold reach at 0 followers).

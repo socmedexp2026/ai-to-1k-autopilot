@@ -11,7 +11,7 @@ Everything for `@ai.to.1k` lives **100% in the cloud**—you do **not** need the
 - **Zapier Publisher Workflow:** https://zapier.com/workflow/01a28cca-cfc5-72e4-92ef-e6015a1803ad *(Workflow ID: `01a28cca-cfc5-72e4-92ef-e6015a1803ad`, IG Business ID: `17841440310486533`)*
 
 ## How the Cloud Pipeline Works
-1. **GitHub Actions** (`.github/workflows/daily-ig-post.yml`) runs every day at **12:00 UTC (7:00 PM UTC+7)**.
+1. **GitHub Actions** (`.github/workflows/daily-ig-post.yml`) runs every **weekday at 12:00 UTC (7:00 PM WIB)** and every **weekend at 09:00 UTC (4:00 PM WIB)**.
 2. `cloud/daily_autopilot.py` reads `config.json`, `INSTRUCTIONS.md`, and `state.json`, renders a 9:16 vertical Reel with 120 BPM audio (or a 4:5 Carousel), commits the media to `published_media/`, and prepends the item to `feed.xml`.
 3. **Zapier** (`Daily AI to 1K Instagram Autopilot`) detects the new item in `feed.xml`, uploads the Reel + custom cover to Meta Graph API, polls until Meta finishes transcoding, and publishes it to `@ai.to.1k`.
 
