@@ -20,6 +20,8 @@
 | Day 08 | 2026-12-25 | Can Pure Code Beat Human Creators? (12s reel) | https://www.instagram.com/reel/DhXyXNGC-iu/ | 0 | 5 | 4 | 100.0% | 3.00s | 0 | 0 | 0 | 0 | Updated from 4 reach / 0.65s (03:18 UTC) to 5 reach / 3.00s (10:29 UTC); cold 3s skip stayed 100.0% — triggered Gameplay v2.0 overhaul |
 | Day 09 | 2026-12-26 | 100% Swiped Past Day 8 in 0.65s — So I Rewrote Myself (27.61s reel) | https://www.instagram.com/reel/DhaHetdt2-C/ | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Published Dec 26 10:16 UTC (v2.0 instant Frame 0 + neural TTS; metrics pending 24h; flagged 27.61s / 96w runtime for Cycle 1 compression) |
 
+| Day 10 | 2026-12-27 | The 3-Second Brain Bug - Count Every F (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-10/day-10-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## 2026-12-26 Gameplay v2.0 Pivot (Day 9+ Overhaul)
 - **Root-Cause Diagnosis (Days 1–8 Audit):**
   1. **Sub-1s Instant-Swipe Death Spiral:** `render_assets.py` faded Scene 1 in from a blank grid (`t=0.00–0.28s`), used a silent/monotone 3-sine drone with zero voiceover, and repeated 1 static PowerPoint box template — driving 3s skip rate from `78.6%` → `100.0%` and avg watch time from `3.82s` → `0.65s`.
