@@ -105,3 +105,23 @@ Because `_trim_silence` trims leading audio silence to `0.03s` and tail padding 
 - [ ] **ASCII-only visual text:** No curly quotes, em-dashes, or emojis inside `kicker`, `headline`, `subtext`, or `visual_data`.
 - [ ] **Safe-zone text fit:** Headlines concise (2–4 lines max), `data_card` bar labels `<= 16` chars, `terminal_log` `<= 6–7` crisp lines.
 - [ ] **Zero banned bait & clean SEO:** Zero `"STOP SCROLLING"`, `"Comment DAY X"`, `"Comment YES or NO"`, `"OG badge"`; strictly `3–4` hyper-specific topic hashtags (zero `#instagramreels`, `#0to1k`, `#viral`, `#fyp`).
+
+---
+
+## 7. Owner Reference Library — `@seo.bros` "Open and Close Loops" (`101.2K` likes, `613` comments)
+*Reference Reel:* https://www.instagram.com/reel/Dgv6I7KR4gw/ *(added 2026-12-28 by owner)*
+
+- **0–3.3s Hook Architecture:**
+  - Opens directly with a bold, high-curiosity question: `"how do you / make a video / that's / scientifically impossible / to scroll past?"`
+  - **0.5–0.6s micro-chunked captions:** 1–3 words per beat, bold **all-lowercase** sans-serif, with a **single high-contrast power word** (`impossible` in neon green; crimson red on subsequent beats).
+  - **~3.5s abrupt visual reset:** Immediately shifts canvas & layout right after the opening question so the eye re-locks before the 3-second swipe cliff.
+- **Core Retention Engine ("Open and Close Loops"):**
+  - Never resolve a curiosity gap cleanly without **simultaneously opening a bigger one** (`LINE 1 -> ? QUESTION -> answer + bigger ? QUESTION -> repeat`).
+  - Escalation chain from reference: *Missing 2 days (`2 DAYS`) -> car found at airport (`AIRPORT`) -> one-way ticket to Vegas (`VEGAS`) -> to marry someone he met that week (`THE GIRL`)*. Every line closes one micro-loop while opening a stronger one so viewers physically cannot swipe away.
+- **Visual Language (Ideal for Editorial SVG / HyperFrames Motion Graphics):**
+  - Ultra-clean minimalist high-contrast 2D iconography on a crisp horizontal ground line with tiny uppercase milestone labels (`CLOSED` vs rotating broken `OPEN ?`, silhouette `?` snapping to `!` then shaking `? ? ?`, car/airplane/ring/fishhook icons, `YOUR SHORT` stacked `LINE 1–5` + red `? QUESTION` pills).
+  - Zero clutter, high figure-ground contrast, and 100% non-photorealistic (safe under Dec 2026 Instagram AI policies).
+- **How `@ai.to.1k` Adapts This:**
+  - Use stacked **Open-and-Close Loops** inside Pillar B/C/D scripts: every scene answers the previous beat's question in 3–5 words and immediately opens a sharper question before the cut.
+  - Pair **1–3 word micro-chunked captions** with one neon power word per beat + an abrupt visual shift at ~3.0s.
+

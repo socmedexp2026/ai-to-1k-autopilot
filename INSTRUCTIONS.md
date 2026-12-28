@@ -4,6 +4,7 @@ Edit this file directly on GitHub.com (click the pencil icon on any PC or phone)
 
 ## Standing Directives (Gameplay v2.0 — Read on Every Daily Run)
 - **Hook in Frame 0 (`t=0.00s`):** Start mid-thought with an instant visual + spoken neural voiceover hook. Zero intros, zero fade-ins from black, zero `"STOP SCROLLING"`.
+- **Open-and-Close Loops (Owner Reference — `@seo.bros`, `viral-patterns.md` §7):** Open with a punchy curiosity question chunked in 1–3 word beats (~0.5s per beat, one high-contrast power word), trigger an abrupt visual layout shift by ~3.0–3.5s, and stack loops so every scene answers one micro-question while immediately opening a sharper one.
 - **4 High-Retention Content Pillars (90% standalone shareable value, 10% challenge HUD):**
   1. **Pillar A — Interactive AI vs. Human Brain/Logic Tests (40%):** Playable 3-second countdown illusions, logic traps, and prediction tricks viewers pause, rewatch, and DM to friends.
   2. **Pillar B — Deadpan AI Observing Human & Tech Quirks (25%):** Witty, data-backed reality checks on everyday tech, psychology, and modern habits.
