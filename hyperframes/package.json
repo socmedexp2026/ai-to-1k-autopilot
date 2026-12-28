@@ -1,0 +1,14 @@
+{
+  "name": "ai-to-1k-hyperframes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local HeyGen HyperFrames workspace for @ai.to.1k deterministic 9:16 video rendering",
+  "scripts": {
+    "doctor": "hyperframes doctor --json",
+    "check": "hyperframes check",
+    "render": "hyperframes render"
+  },
+  "dependencies": {
+    "hyperframes": "^0.10.79"
+  }
+}

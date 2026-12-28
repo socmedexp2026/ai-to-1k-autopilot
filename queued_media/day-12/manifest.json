@@ -3,6 +3,8 @@
   "date": "2026-12-29",
   "format": "reel",
   "pillar": "D",
+  "visual_theme": "editorial_crimson",
+  "renderer": "hyperframes",
   "publish_mode": "rss",
   "topic": "2027 AI Memory Dilemma - Wipe Past vs Read Theirs",
   "followers": 0,

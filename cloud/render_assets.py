@@ -105,9 +105,21 @@ THEMES = {
         "pill_bg": (255, 104, 130, 28),
         "bpm": 124.0,
     },
+    "editorial_crimson": {
+        "bg": (11, 12, 16),
+        "glow_a": (0, 245, 122),
+        "glow_b": (225, 29, 72),
+        "accent": (0, 245, 122),
+        "accent2": (56, 189, 248),
+        "danger": (225, 29, 72),
+        "card": (18, 21, 30, 240),
+        "card_border": (46, 53, 72, 220),
+        "pill_bg": (0, 245, 122, 28),
+        "bpm": 122.0,
+    },
 }
 
-THEME_ORDER = ["obsidian_mint", "carbon_amber", "midnight_violet", "slate_coral"]
+THEME_ORDER = ["obsidian_mint", "carbon_amber", "midnight_violet", "slate_coral", "editorial_crimson"]
 
 # Legacy color aliases (for compatibility)
 BG_DARK = THEMES["obsidian_mint"]["bg"]
@@ -1758,6 +1770,7 @@ def render_reel(
     """Render a snappy voiceover-driven vertical 1080x1920 (9:16) H.264/AAC Reel MP4 + cover JPEG."""
     os.makedirs(out_dir, exist_ok=True)
     cfg = {
+        "renderer": "hyperframes",
         "voice": "en-US-AndrewNeural",
         "voice_rate": "+10%",
         "enable_tts": True,
@@ -1767,6 +1780,27 @@ def render_reel(
     }
     if isinstance(config, dict):
         cfg.update(config)
+
+    # Dispatch to HeyGen HyperFrames renderer by default, with seamless Pillow fallback
+    want_renderer = str(cfg.get("renderer", "hyperframes") or "hyperframes").strip().lower()
+    env_override = os.environ.get("REEL_RENDERER", "").strip().lower()
+    if want_renderer == "hyperframes" and env_override != "pillow":
+        try:
+            try:
+                import hyperframes_renderer as _hf_renderer
+            except ImportError:
+                from cloud import hyperframes_renderer as _hf_renderer
+            return _hf_renderer.render_reel_hyperframes(
+                day_num=day_num,
+                followers=followers,
+                goal=goal,
+                scenes=scenes,
+                out_dir=out_dir,
+                scene_len=scene_len,
+                config=cfg,
+            )
+        except Exception as exc:
+            print(f"[warn] HyperFrames renderer failed ({exc}); falling back to Pillow renderer.")
 
     fps = 30
     scenes = list(scenes or [])[:7]

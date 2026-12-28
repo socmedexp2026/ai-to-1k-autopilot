@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 tmp_*.wav
+hyperframes/node_modules/
+hyperframes/.hyperframes/
+hyperframes/renders/

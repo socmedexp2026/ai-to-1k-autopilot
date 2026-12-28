@@ -3,6 +3,8 @@
   "date": "2026-12-28",
   "format": "reel",
   "pillar": "B",
+  "visual_theme": "midnight_violet",
+  "renderer": "hyperframes",
   "publish_mode": "rss",
   "topic": "Tech Myth vs Physics - Closing Background Apps",
   "followers": 0,

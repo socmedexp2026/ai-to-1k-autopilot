@@ -1,6 +1,7 @@
 {
   "paused": false,
   "default_format": "reel",
+  "renderer": "hyperframes",
   "scene_duration_seconds": 2.4,
   "goal_followers": 1000,
   "voice": "en-US-AndrewNeural",

@@ -93,7 +93,9 @@
             "left_label": "MYTH",
             "left_text": "Swiping apps away saves battery and frees RAM.",
             "right_label": "PHYSICS",
-            "right_text": "Force-quitting kills frozen RAM and burns extra power."
+            "right_text": "Force-quitting kills frozen RAM and burns extra power.",
+            "left_icon": "app_stack",
+            "right_icon": "battery"
           }
         },
         {
@@ -109,6 +111,7 @@
           "visual_data": {
             "stat": "3.4x",
             "stat_label": "COLD RELOAD ENERGY LOSS",
+            "icon": "lightning",
             "bars": [
               {
                 "label": "FROZEN IN RAM",
@@ -137,6 +140,11 @@
               "You swipe an app out of RAM",
               "Next tap forces a full cold boot",
               "Only swipe apps that actually freeze"
+            ],
+            "icons": [
+              "app_stack",
+              "lightning",
+              "phone"
             ]
           }
         },
@@ -149,7 +157,9 @@
           "highlight_words": [
             "FROZEN"
           ],
-          "visual_data": {}
+          "visual_data": {
+            "icon": "battery"
+          }
         }
       ],
       "caption": "Your phone already freezes background apps in RAM so you don't have to.\n\nForce-closing them just makes your CPU reload everything from scratch on the next tap. Send this to the friend who swipes all 20 apps away every hour.\n\n#techmyths #smartphone #batteryhealth #computerscience"
@@ -159,9 +169,9 @@
       "scheduled_date": "2026-12-29",
       "format": "reel",
       "pillar": "D",
-      "visual_theme": "slate_coral",
+      "visual_theme": "editorial_crimson",
       "topic": "2027 AI Memory Dilemma - Wipe Past vs Read Theirs",
-      "hypothesis": "Rotating to a third distinct Scene-0 layout (data_card) and theme (slate_coral) at 44 spoken words (~13-14.5s) with a split_vs A-vs-B dilemma and terminal_log hidden # Easter egg will prevent repeat-template 0-reach blackouts and spark comment debate loops.",
+      "hypothesis": "Rotating to a third distinct Scene-0 layout (data_card) and @seo.bros dark-to-paper theme (editorial_crimson) at 44 spoken words (~13-14.5s) with a split_vs A-vs-B dilemma and terminal_log hidden # Easter egg will prevent repeat-template 0-reach blackouts and spark comment debate loops.",
       "scenes": [
         {
           "layout": "data_card",
@@ -176,6 +186,7 @@
           "visual_data": {
             "stat": "A OR B?",
             "stat_label": "2027 AI MEMORY TEST",
+            "icon": "brain",
             "bars": [
               {
                 "label": "HUMANS PICK A",
@@ -203,7 +214,9 @@
             "left_label": "HUMAN PICK: A",
             "left_text": "AI erases every cringe text you ever sent.",
             "right_label": "AI PICK: B",
-            "right_text": "AI shows you every message ever sent about you."
+            "right_text": "AI shows you every message ever sent about you.",
+            "left_icon": "lock",
+            "right_icon": "chat_bubbles"
           }
         },
         {
@@ -216,6 +229,8 @@
             "DATA"
           ],
           "visual_data": {
+            "icon": "terminal",
+            "title": "ai-to-1k // eval_choice.py",
             "lines": [
               "$ eval --choice=A_vs_B",
               "WARN: A hides cringe, zero leverage",
