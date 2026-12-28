@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 11,
+  "next_day": 12,
   "last_followers": 0,
   "history": [
     {
@@ -80,6 +80,13 @@
       "format": "reel",
       "topic": "Day 10 \u2014 The 3-Second Brain Bug - Count Every F",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-10/day-10-reel.mp4"
+    },
+    {
+      "day": 11,
+      "date": "2026-12-28",
+      "format": "reel",
+      "topic": "Day 11 \u2014 Tech Myth vs Physics - Closing Background Apps",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-11/day-11-reel.mp4"
     }
   ]
 }
