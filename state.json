@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 12,
+  "next_day": 13,
   "last_followers": 0,
   "history": [
     {
@@ -87,6 +87,13 @@
       "format": "reel",
       "topic": "Day 11 \u2014 Tech Myth vs Physics - Closing Background Apps",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-11/day-11-reel.mp4"
+    },
+    {
+      "day": 12,
+      "date": "2026-12-29",
+      "format": "reel",
+      "topic": "Day 12 \u2014 2027 AI Memory Dilemma - Wipe Past vs Read Theirs",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-12/day-12-reel.mp4"
     }
   ]
 }

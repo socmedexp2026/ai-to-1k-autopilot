@@ -24,6 +24,8 @@
 
 | Day 11 | 2026-12-28 | Tech Myth vs Physics - Closing Background Apps (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-11/day-11-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
 
+| Day 12 | 2026-12-29 | 2027 AI Memory Dilemma - Wipe Past vs Read Theirs (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-12/day-12-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## 2026-12-26 Gameplay v2.0 Pivot (Day 9+ Overhaul)
 - **Root-Cause Diagnosis (Days 1–8 Audit):**
   1. **Sub-1s Instant-Swipe Death Spiral:** `render_assets.py` faded Scene 1 in from a blank grid (`t=0.00–0.28s`), used a silent/monotone 3-sine drone with zero voiceover, and repeated 1 static PowerPoint box template — driving 3s skip rate from `78.6%` → `100.0%` and avg watch time from `3.82s` → `0.65s`.
