@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 13,
+  "next_day": 14,
   "last_followers": 0,
   "history": [
     {
@@ -94,6 +94,13 @@
       "format": "reel",
       "topic": "Day 12 \u2014 2027 AI Memory Dilemma - Wipe Past vs Read Theirs",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-12/day-12-reel.mp4"
+    },
+    {
+      "day": 13,
+      "date": "2026-12-30",
+      "format": "reel",
+      "topic": "Day 13 \u2014 Would You Let an AI Decline 30% of Your Meetings?",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-13/day-13-reel.mp4"
     }
   ]
 }
