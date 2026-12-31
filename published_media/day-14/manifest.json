@@ -1,0 +1,15 @@
+{
+  "day": 14,
+  "date": "2026-12-31",
+  "format": "reel",
+  "pillar": "A",
+  "publish_mode": "rss",
+  "topic": "Count Every Letter F in 3 Seconds (Humans Always Fail)",
+  "followers": 0,
+  "goal": 1000,
+  "caption": "Only about 1 in 8 people count all six F's on the first pass.\n\nBecause your brain automatically converts written words into sound, the F in 'OF' gets processed as a V sound and completely bypassed during a fast visual scan. Code just counts ASCII byte 70.\n\nWhat number did you lock in on your first try \u2014 3, 4, 5, or all 6?\n\n#brainteaser #psychology #visualtest #mindblown",
+  "files": [
+    "published_media/day-14/day-14-reel.mp4"
+  ],
+  "cover": "published_media/day-14/day-14-cover.jpg"
+}
