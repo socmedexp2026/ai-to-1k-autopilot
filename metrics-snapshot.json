@@ -1,49 +1,25 @@
 {
   "source": "windsor.ai/instagram",
-  "synced_at_utc": "2026-12-28T02:47:33Z",
+  "synced_at_utc": "2026-12-31T02:45:36Z",
   "window": {
-    "date_from": "2026-12-14",
-    "date_to": "2026-12-29",
+    "date_from": "2026-12-17",
+    "date_to": "2027-01-01",
     "days": 14
   },
   "summary": {
     "latest_followers": null,
-    "media_rows_count": 11,
-    "active_reels_count": 6,
-    "total_media_reach": 155,
-    "total_media_views": 184,
+    "media_rows_count": 14,
+    "active_reels_count": 9,
+    "total_media_reach": 189,
+    "total_media_views": 233,
     "total_saves": 0,
     "total_shares": 0,
     "total_likes": 0,
     "total_comments": 0,
-    "avg_reel_3s_skip_rate_pct": 85.62,
-    "avg_reel_watch_time_sec": 5.74
+    "avg_reel_3s_skip_rate_pct": 68.92,
+    "avg_reel_watch_time_sec": 7.63
   },
   "account_daily": [
-    {
-      "date": "2026-12-14",
-      "follower_count": null,
-      "reach": 0.0,
-      "views": 0.0,
-      "profile_views": null,
-      "total_interactions": 0.0
-    },
-    {
-      "date": "2026-12-15",
-      "follower_count": null,
-      "reach": 0.0,
-      "views": 0.0,
-      "profile_views": null,
-      "total_interactions": 0.0
-    },
-    {
-      "date": "2026-12-16",
-      "follower_count": null,
-      "reach": 0.0,
-      "views": 0.0,
-      "profile_views": null,
-      "total_interactions": 0.0
-    },
     {
       "date": "2026-12-17",
       "follower_count": null,
@@ -134,6 +110,30 @@
     },
     {
       "date": "2026-12-28",
+      "follower_count": null,
+      "reach": 25.0,
+      "views": 35.0,
+      "profile_views": null,
+      "total_interactions": 2.0
+    },
+    {
+      "date": "2026-12-29",
+      "follower_count": null,
+      "reach": 3.0,
+      "views": 8.0,
+      "profile_views": null,
+      "total_interactions": 0.0
+    },
+    {
+      "date": "2026-12-30",
+      "follower_count": null,
+      "reach": 5.0,
+      "views": 6.0,
+      "profile_views": null,
+      "total_interactions": 0.0
+    },
+    {
+      "date": "2026-12-31",
       "follower_count": null,
       "reach": null,
       "views": null,
@@ -233,9 +233,9 @@
       "media_shares": 0.0,
       "media_total_like_count": null,
       "media_total_comments_count": null,
-      "media_reel_avg_watch_time": 2182.0,
+      "media_reel_avg_watch_time": 2102.0,
       "media_reel_skip_rate": 0.833,
-      "media_reel_total_watch_time": 41468.0,
+      "media_reel_total_watch_time": 42053.0,
       "media_profile_visits": null
     },
     {
@@ -249,9 +249,9 @@
       "media_shares": 0.0,
       "media_total_like_count": null,
       "media_total_comments_count": null,
-      "media_reel_avg_watch_time": 6144.0,
+      "media_reel_avg_watch_time": 4310.0,
       "media_reel_skip_rate": 0.0,
-      "media_reel_total_watch_time": 12289.0,
+      "media_reel_total_watch_time": 12930.0,
       "media_profile_visits": null
     },
     {
@@ -307,15 +307,63 @@
       "media_id": "18665812777030078",
       "media_type": "REELS",
       "media_permalink": "https://www.instagram.com/reel/Dhcnn_fSne0/",
-      "media_reach": 112.0,
-      "media_views": 136.0,
+      "media_reach": 113.0,
+      "media_views": 139.0,
       "media_saved": 0.0,
       "media_shares": 0.0,
       "media_total_like_count": null,
       "media_total_comments_count": null,
-      "media_reel_avg_watch_time": 6633.0,
-      "media_reel_skip_rate": 0.518,
-      "media_reel_total_watch_time": 776099.0,
+      "media_reel_avg_watch_time": 6933.0,
+      "media_reel_skip_rate": 0.513,
+      "media_reel_total_watch_time": 825106.0,
+      "media_profile_visits": null
+    },
+    {
+      "date": "2026-12-28",
+      "media_id": "18147750073520841",
+      "media_type": "REELS",
+      "media_permalink": "https://www.instagram.com/reel/DhfiSKOhrFx/",
+      "media_reach": 26.0,
+      "media_views": 37.0,
+      "media_saved": 0.0,
+      "media_shares": 0.0,
+      "media_total_like_count": null,
+      "media_total_comments_count": null,
+      "media_reel_avg_watch_time": 6411.0,
+      "media_reel_skip_rate": 0.571,
+      "media_reel_total_watch_time": 198755.0,
+      "media_profile_visits": null
+    },
+    {
+      "date": "2026-12-29",
+      "media_id": "18113365274306763",
+      "media_type": "REELS",
+      "media_permalink": "https://www.instagram.com/reel/DhiHL0pBg-o/",
+      "media_reach": 3.0,
+      "media_views": 4.0,
+      "media_saved": 0.0,
+      "media_shares": 0.0,
+      "media_total_like_count": null,
+      "media_total_comments_count": null,
+      "media_reel_avg_watch_time": 17614.0,
+      "media_reel_skip_rate": 0.0,
+      "media_reel_total_watch_time": 70458.0,
+      "media_profile_visits": null
+    },
+    {
+      "date": "2026-12-30",
+      "media_id": "17956225374358459",
+      "media_type": "REELS",
+      "media_permalink": "https://www.instagram.com/reel/Dhkr6gyPFwX/",
+      "media_reach": 4.0,
+      "media_views": 5.0,
+      "media_saved": 0.0,
+      "media_shares": 0.0,
+      "media_total_like_count": null,
+      "media_total_comments_count": null,
+      "media_reel_avg_watch_time": 10037.0,
+      "media_reel_skip_rate": 0.5,
+      "media_reel_total_watch_time": 50188.0,
       "media_profile_visits": null
     }
   ]
