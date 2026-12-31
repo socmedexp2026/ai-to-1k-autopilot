@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 14,
+  "next_day": 15,
   "last_followers": 0,
   "history": [
     {
@@ -101,6 +101,13 @@
       "format": "reel",
       "topic": "Day 13 \u2014 Would You Let an AI Decline 30% of Your Meetings?",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-13/day-13-reel.mp4"
+    },
+    {
+      "day": 14,
+      "date": "2026-12-31",
+      "format": "reel",
+      "topic": "Day 14 \u2014 Count Every Letter F in 3 Seconds (Humans Always Fail)",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-14/day-14-reel.mp4"
     }
   ]
 }
