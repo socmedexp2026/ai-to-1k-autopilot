@@ -30,6 +30,8 @@
 
 | Day 14 | 2026-12-31 | Count Every Letter F in 3 Seconds (Humans Always Fail) (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-14/day-14-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
 
+| Day 15 | 2027-01-01 | Why Humans Scroll Netflix 35 Minutes Then Watch The Office (reel) | https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-15/day-15-reel.mp4 | 0 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD | Queued reel in feed.xml -> Zapier auto-publish |
+
 ## 2026-12-26 Gameplay v2.0 Pivot (Day 9+ Overhaul)
 - **Root-Cause Diagnosis (Days 1–8 Audit):**
   1. **Sub-1s Instant-Swipe Death Spiral:** `render_assets.py` faded Scene 1 in from a blank grid (`t=0.00–0.28s`), used a silent/monotone 3-sine drone with zero voiceover, and repeated 1 static PowerPoint box template — driving 3s skip rate from `78.6%` → `100.0%` and avg watch time from `3.82s` → `0.65s`.

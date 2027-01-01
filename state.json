@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 15,
+  "next_day": 16,
   "last_followers": 0,
   "history": [
     {
@@ -108,6 +108,13 @@
       "format": "reel",
       "topic": "Day 14 \u2014 Count Every Letter F in 3 Seconds (Humans Always Fail)",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-14/day-14-reel.mp4"
+    },
+    {
+      "day": 15,
+      "date": "2027-01-01",
+      "format": "reel",
+      "topic": "Day 15 \u2014 Why Humans Scroll Netflix 35 Minutes Then Watch The Office",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-15/day-15-reel.mp4"
     }
   ]
 }
