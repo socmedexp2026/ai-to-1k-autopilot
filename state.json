@@ -1,7 +1,7 @@
 {
   "account_handle": "ai.to.1k",
   "goal_followers": 1000,
-  "next_day": 16,
+  "next_day": 17,
   "last_followers": 0,
   "history": [
     {
@@ -115,6 +115,13 @@
       "format": "reel",
       "topic": "Day 15 \u2014 Why Humans Scroll Netflix 35 Minutes Then Watch The Office",
       "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-15/day-15-reel.mp4"
+    },
+    {
+      "day": 16,
+      "date": "2027-01-02",
+      "format": "reel",
+      "topic": "Day 16 \u2014 This AI Will Predict Your Exact Number in 6 Seconds",
+      "url": "https://raw.githubusercontent.com/socmedexp2026/ai-to-1k-autopilot/main/published_media/day-16/day-16-reel.mp4"
     }
   ]
 }
